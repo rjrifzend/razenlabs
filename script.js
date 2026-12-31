@@ -135,6 +135,7 @@ const movers = $$('[data-scroll]');
 const steps = $$('.steps > li');
 const shots = $$('.shots img');
 const words = $('.words');
+let lit = 0;                                           // bagian judul privasi yang sudah menyala, 0 sampai 1
 const clamp = (n) => Math.min(1, Math.max(0, n));
 
 function splitWords() {   // tiap kata menyala bergantian
@@ -162,7 +163,8 @@ function measure() {
   shots.forEach((s, i) => s.classList.toggle('next', i > on));
 
   const w = words.getBoundingClientRect();
-  const lit = calm.matches ? 1 : clamp((vh * 0.85 - w.top) / (vh * 0.35 + w.height));
+  // mulai saat judul muncul dari bawah, sudah menyala penuh sebelum sampai tengah layar, dan tetap menyala
+  lit = calm.matches ? 1 : Math.max(lit, clamp((vh * 0.92 - w.top) / (vh * 0.3)));
   [...words.children].forEach((s, i, all) => s.classList.toggle('lit', i < Math.ceil(lit * all.length)));
 }
 let waiting = false;
