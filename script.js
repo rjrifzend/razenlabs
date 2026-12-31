@@ -131,7 +131,7 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------- 3. Animasi saat digulir ---------- */
-const movers = $$('[data-scroll]');
+const movers = $$('[data-scroll]').map((el) => ({ el, parts: [el, ...$$('.dev', el)], last: '' }));
 const steps = $$('.steps > li');
 const shots = $$('.shots img');
 const words = $('.words');
@@ -145,14 +145,17 @@ function splitWords() {   // tiap kata menyala bergantian
 
 function measure() {
   const vh = innerHeight;
-  for (const el of movers) {
-    const r = el.getBoundingClientRect();
+  for (const m of movers) {
+    const el = m.el, r = el.getBoundingClientRect();
     if (!r.height) continue;                          // sedang disembunyikan
     // enter: 0 saat muncul dari bawah, 1 saat hampir di atas. leave: 0 di awal, 1 saat hilang ke atas
     const p = el.dataset.scroll === 'enter' ? (vh * 0.9 - r.top) / (vh * 0.75) : -r.top / r.height;
-    el.style.setProperty('--p', calm.matches ? (el.dataset.scroll === 'enter' ? 1 : 0) : clamp(p).toFixed(4));
+    const now = calm.matches ? (el.dataset.scroll === 'enter' ? '1' : '0') : clamp(p).toFixed(3);
+    if (now === m.last) continue;                     // tidak berubah, tidak perlu digambar ulang
+    m.last = now;
+    m.parts.forEach((x) => x.style.setProperty('--p', now));
   }
-  if (root.dataset.view !== 'monthly') return;
+  if (root.dataset.view !== 'monthly') { sinkField(); return; }
 
   // langkah fitur yang sedang dibaca. Di HP, layar menutupi bagian atas, jadi garis bacanya lebih rendah
   const line = vh * (innerWidth < 820 ? 0.8 : 0.55);
@@ -169,6 +172,7 @@ function measure() {
 }
 let waiting = false;
 function onScroll() {
+  root.classList.remove('looking');
   if (waiting) return;
   waiting = true;
   requestAnimationFrame(() => { waiting = false; measure(); });
@@ -219,7 +223,8 @@ $$('.buddy').forEach((m) => greet.observe(m));
 // lapisan di belakang layar = ketebalan HP
 const devs = $$('.dev');
 devs.forEach((d) => {
-  for (let n = 1; n <= 7; n++) { const i = document.createElement('i'); i.style.setProperty('--n', n); d.insertBefore(i, d.lastElementChild); }
+  const thick = matchMedia('(hover: none)').matches ? 4 : 7;   // di HP lapisannya lebih sedikit supaya ringan
+  for (let n = 1; n <= thick; n++) { const i = document.createElement('i'); i.style.setProperty('--n', n * 7 / thick); d.insertBefore(i, d.lastElementChild); }
 });
 // HP dan Mobi menoleh ke arah kursor (hanya mouse: di layar sentuh gerakannya dari gulir)
 let aim = null;
@@ -229,6 +234,7 @@ addEventListener('pointermove', (e) => {
   aim = { x: e.clientX, y: e.clientY };
 }, { passive: true });
 function look(x, y) {
+  root.classList.add('looking');
   for (const el of [...devs, ...mobis]) {
     const r = (mobis.includes(el) ? el : el.parentElement).getBoundingClientRect();
     if (!r.height || r.bottom < 0 || r.top > innerHeight) continue;   // tidak terlihat
@@ -251,29 +257,39 @@ new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.discon
 /* ---------- 6. Ladang heksagon di pembuka ---------- */
 const field = $('.field');
 const hero = $('.hero');
-const tiles = $$('.tile', field).map((el) => ({ el, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z, own: el.matches('.m') }));
+const tiles = $$('.tile', field).map((el) => ({ el, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z, own: el.matches('.m, [data-own]') }));
 const home = tiles.find((t) => t.own);               // heksagon Monthly
 let point = null;                                     // posisi kursor di atas ladang
 
-function drawField() {
+// digulir: Monthly naik, yang lain turun. Hanya menggeser lapisan
+const layers = [['.back', 13], ['.own', -16], ['.front', 17], ['.ico', -16]].map(([c, far]) => [$(c, field), far]);
+let sunk = '';
+function sinkField() {
   const p = calm.matches ? 0 : clamp(-hero.getBoundingClientRect().top / hero.offsetHeight);
+  if (p.toFixed(3) === sunk) return;
+  sunk = p.toFixed(3);
+  layers.forEach(([el, far]) => { el.style.translate = `0 ${(p * far).toFixed(2)}%`; });
+}
+
+function drawField() {   // heksagon naik di sekitar kursor
   for (const t of tiles) {
     let z = t.z;
-    if (t.own) z += p * 150;                          // digulir: Monthly naik, yang lain turun
-    else z -= p * 190 * Math.min(1, Math.hypot(t.x - home.x, t.y - home.y) / 420);
     if (point) z += (t.own ? 26 : 54) * Math.max(0, 1 - Math.hypot(t.x - point.x, (t.y - point.y) / 0.6) / 300);
     t.el.style.setProperty('--z', z.toFixed(1));
   }
 }
 hero.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || calm.matches) return;
-  const m = field.getScreenCTM().inverse();
+  const m = layers[0][0].getScreenCTM().inverse();
   const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
   point = q;
   requestAnimationFrame(drawField);
 });
 hero.addEventListener('pointerleave', () => { point = null; drawField(); });
-addEventListener('scroll', () => { if (root.dataset.view === 'home' && scrollY < innerHeight * 1.2) requestAnimationFrame(drawField); }, { passive: true });
+
+// Mobi dan ikon yang mengambang hanya bergerak saat terlihat
+const awake = new IntersectionObserver((seen) => seen.forEach((s) => s.target.classList.toggle('rest', !s.isIntersecting)), { rootMargin: '80px' });
+[field, ...mobis].forEach((el) => awake.observe(el));
 
 if (!calm.matches && root.dataset.view === 'home') {  // sekali saat dibuka: naik bergantian dari Monthly ke tepi
   field.classList.add('rise');

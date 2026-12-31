@@ -70,8 +70,11 @@ h1:focus { outline: none; }
 .hero h1 { font-size: 2.6rem; font-stretch: 120%; font-weight: 780; line-height: .98; letter-spacing: -0.035em; max-width: 9ch; }
 .intro > * { pointer-events: auto; }
 .hero p { font-size: 17px; max-width: 34ch; }
-.field { display: block; overflow: visible; position: relative; width: 190vw; margin: -4vw 0 0 -74vw; height: auto; max-height: none;
-  -webkit-mask: linear-gradient(#000 62%, #0000 88%); mask: linear-gradient(#000 62%, #0000 88%); }
+.field { position: relative; width: 190vw; margin: -4vw 0 0 -74vw; aspect-ratio: 1240 / 900; }
+.field > div { position: absolute; inset: 0 0 4px; overflow: hidden; }
+.field::after { content: ""; position: absolute; inset: 0 -2px -3px; pointer-events: none; background: linear-gradient(#0000 62%, var(--bg) 88%); }   /* bagian bawah memudar */
+.ly { position: absolute; inset: 0 0 auto; width: 100%; height: auto; aspect-ratio: 1240 / 900; max-height: none; overflow: visible; pointer-events: none; will-change: translate; }
+.ly .tile { pointer-events: auto; } .ly.ico .tile { pointer-events: none; }
 .hero { max-height: 1000px; --t: #fffdf7; --t1: #cfc6b3; --t3: #e2dac9; --b: #ece5d6; --k: #1b1b1e; --k1: #050506; --k3: #303035; --on: #f3eee3; }
 .tile { transform: translateY(calc(var(--z) * -1px)); transition: transform .6s cubic-bezier(.2, .9, .3, 1); }
 .cap { fill: var(--t); stroke: var(--t3); stroke-width: 2.5; stroke-linejoin: round; } .s1 { fill: var(--t1); } .onhex { fill: var(--on); } .s3 { fill: var(--t3); }
@@ -81,8 +84,9 @@ h1:focus { outline: none; }
 .tile.m:hover { --t: #2bb3a5; }
 .tile.m:focus-visible { outline: none; --t: var(--gold); }
 .cast { fill: #03201c; opacity: .35; }
-.bob { animation: bob 3.6s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-12px); } }
+.ly.ico { animation: bob 3.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-1.33%); } }
+.rest, .rest * { animation-play-state: paused !important; }   /* di luar layar: animasi berhenti */
 /* saat dibuka, heksagon naik satu per satu dari bawah */
 .js .rise .tile { transform: translateY(560px); transition: none; }
 @media (min-width: 600px) { .field { width: 125vw; margin: -14vw 0 0 -22vw; } }
@@ -100,8 +104,11 @@ h1:focus { outline: none; }
 
 /* Panel produk: melebar sampai ke tepi layar saat digulir. ::before = sisi tebal, ::after = muka */
 #aplikasi { padding-top: 72px; }
-.panel { --p: 0; --x: calc((1 - var(--p)) * var(--gutter)); position: relative; color: #fff; padding-bottom: 18px; overflow-x: clip; }
-.panel::before, .panel::after { content: ""; position: absolute; inset: 0 0 18px;
+/* --p dan --x tidak diturunkan ke isi panel, supaya browser tidak menghitung ulang semuanya tiap kali digulir */
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --x { syntax: "*"; inherits: false; }
+.panel { --x: calc((1 - var(--p)) * var(--gutter)); position: relative; color: #fff; padding-bottom: 18px; overflow-x: clip; }
+.panel::before, .panel::after { --x: inherit; content: ""; position: absolute; inset: 0 0 18px;
   clip-path: polygon(var(--x) 0, calc(100% - var(--x) - var(--cut)) 0, calc(100% - var(--x)) var(--cut), calc(100% - var(--x)) 100%, calc(var(--x) + var(--cut)) 100%, var(--x) calc(100% - var(--cut))); }
 .panel::before { background: var(--night); translate: 0 18px; }
 .panel::after { background: var(--teal); }
@@ -126,7 +133,7 @@ h1:focus { outline: none; }
 /* HP 3D: .dev adalah badan HP. script.js menambah lapisan <i> di belakang layar sebagai ketebalannya.
    --mx dan --my (-1 sampai 1) mengikuti kursor */
 .fan, .m-shot, .shots { perspective: 1300px; }
-.dev { transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; }
+.dev { transform-style: preserve-3d; will-change: transform; }
 .dev i { position: absolute; inset: 0; border-radius: 34px; background: #04332d; transform: translateZ(calc(var(--n) * -3px)); }
 .dev i:first-child { background: #2f8f81; }                      /* tepi depan yang kena cahaya */
 .dev i:last-child { box-shadow: 0 50px 60px #00000059; }
@@ -137,7 +144,8 @@ h1:focus { outline: none; }
 .fan .c { transform: translateY(calc((1 - var(--p)) * 90px)) rotateX(calc((1 - var(--p)) * 26deg - var(--my, 0) * 7deg)) rotateY(calc(-9deg + var(--mx, 0) * 13deg)); }
 .fan .l { transform: translate3d(calc(var(--p) * -66%), 12%, -170px) rotateY(calc(var(--p) * 34deg + var(--mx, 0) * 9deg)) rotateX(calc(4deg - var(--my, 0) * 5deg)); }
 .fan .r { transform: translate3d(calc(var(--p) * 66%), 12%, -170px) rotateY(calc(var(--p) * -34deg + var(--mx, 0) * 9deg)) rotateX(calc(4deg - var(--my, 0) * 5deg)); }
-.fan .c { translate: 0 0; transition: transform .25s ease-out, translate .35s cubic-bezier(.2, .8, .2, 1); }
+.fan .c { translate: 0 0; transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
+.looking .fan .dev, .looking .m-shot .dev { transition: transform .25s ease-out, translate .35s cubic-bezier(.2, .8, .2, 1); }   /* hanya saat mengikuti kursor */
 .panel:hover .c { translate: 0 -16px; }
 @media (max-width: 819px) {
   .panel-in { grid-template-columns: minmax(0, 1fr); }

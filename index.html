@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Setiap kali style.css atau script.js diubah, naikkan angka v= (juga di script.js di bagian bawah)
      supaya browser pengunjung tidak memakai salinan lama -->
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 <script>
 // Tentukan halaman yang tampil sebelum isi digambar, supaya tidak berkedip
 document.documentElement.classList.add('js');
@@ -37,13 +37,16 @@ if (['#monthly', '#langkah', '#video', '#fitur', '#privasi', '#tanya'].includes(
 </header>
 <main>
   <!-- PEMBUKA: tiap heksagon bisa jadi tempat satu aplikasi. Yang berwarna tosca = Monthly -->
-  <section class="hero" data-scroll="leave">
+  <section class="hero">
     <div class="wrap"><div class="intro">
       <h1 tabindex="-1" data-en="Apps for everyday life">Aplikasi untuk urusan sehari-hari</h1>
       <p data-en="Razen Labs makes Android apps. The first is Monthly, a money tracker that keeps your data on your phone.">Razen Labs membuat aplikasi Android. Yang pertama Monthly, catatan keuangan yang datanya tetap di HP-⁠mu.</p>
       <a class="btn dark" href="#aplikasi" data-en="See the apps">Lihat aplikasi</a>
     </div></div>
-    <svg class="field" viewBox="0 0 1240 900" role="group" aria-label="Aplikasi Razen Labs" data-en-label="Razen Labs apps"><defs><symbol id="hex" overflow="visible"><polygon class="s1" points="-78.2,27.1 0.0,54.2 0.0,574.2 -78.2,547.1"/><polygon class="s3" points="0.0,54.2 78.2,27.1 78.2,547.1 0.0,574.2"/><polygon class="cap" points="78.2,27.1 0.0,54.2 -78.2,27.1 -78.2,-27.1 -0.0,-54.2 78.2,-27.1"/></symbol></defs>
+    <div class="field" role="group" aria-label="Aplikasi Razen Labs" data-en-label="Razen Labs apps">
+<div>
+<!-- Empat lapisan terpisah: saat digulir yang digeser lapisannya, bukan tiap heksagon, supaya ringan di HP -->
+<svg class="ly back" viewBox="0 0 1240 900" aria-hidden="true"><defs><symbol id="hex" overflow="visible"><polygon class="s1" points="-78.2,27.1 0.0,54.2 0.0,574.2 -78.2,547.1"/><polygon class="s3" points="0.0,54.2 78.2,27.1 78.2,547.1 0.0,574.2"/><polygon class="cap" points="78.2,27.1 0.0,54.2 -78.2,27.1 -78.2,-27.1 -0.0,-54.2 78.2,-27.1"/></symbol></defs>
 <g class="tile a" data-x="695" data-y="170" data-z="42" style="--z:42"><use href="#hex" x="695" y="170"/></g>
 <g class="tile b" data-x="850" data-y="170" data-z="18" style="--z:18"><use href="#hex" x="850" y="170"/></g>
 <g class="tile a" data-x="1006" data-y="170" data-z="42" style="--z:42"><use href="#hex" x="1006" y="170"/></g>
@@ -55,7 +58,9 @@ if (['#monthly', '#langkah', '#video', '#fitur', '#privasi', '#tanya'].includes(
 <g class="tile b" data-x="1084" data-y="251" data-z="0" style="--z:0"><use href="#hex" x="1084" y="251"/></g>
 <g class="tile k" data-x="1240" data-y="251" data-z="8" style="--z:8"><use href="#hex" x="1240" y="251"/></g>
 <g class="tile b" data-x="539" data-y="332" data-z="0" style="--z:0"><use href="#hex" x="539" y="332"/></g>
-<a class="tile m" href="#monthly" aria-label="Monthly" data-x="695" data-y="332" data-z="74" style="--z:74"><use href="#hex" x="695" y="332"/><g transform="translate(695 332)"><ellipse class="cast" cx="8" cy="4" rx="58" ry="20"/><g class="bob"><rect x="-45.0" y="-150.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-46.7" y="-149.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-48.4" y="-148.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-50.1" y="-147.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-51.8" y="-146.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-53.5" y="-145.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-55.2" y="-144.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-56.9" y="-143.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-58.6" y="-142.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-60.3" y="-141.0" width="124" height="124" rx="28" fill="#07473f"/><image href="assets/ikon-monthly.png" x="-62" y="-140" width="124" height="124" style="clip-path:inset(0 round 28px)"/></g></g></a>
+</svg>
+<svg class="ly own" viewBox="0 0 1240 900"><a class="tile m" href="#monthly" aria-label="Monthly" data-x="695" data-y="332" data-z="74" style="--z:74"><use href="#hex" x="695" y="332"/><g transform="translate(695 332)"><ellipse class="cast" cx="8" cy="4" rx="58" ry="20"/><rect x="-62" y="-150" width="142" height="136" fill="none" pointer-events="all"/></g></a></svg>
+<svg class="ly front" viewBox="0 0 1240 900" aria-hidden="true">
 <g class="tile a" data-x="850" data-y="332" data-z="30" style="--z:30"><use href="#hex" x="850" y="332"/></g>
 <g class="tile a" data-x="1006" data-y="332" data-z="8" style="--z:8"><use href="#hex" x="1006" y="332"/></g>
 <g class="tile a" data-x="1162" data-y="332" data-z="8" style="--z:8"><use href="#hex" x="1162" y="332"/></g>
@@ -108,6 +113,8 @@ if (['#monthly', '#langkah', '#video', '#fitur', '#privasi', '#tanya'].includes(
 <g class="tile b" data-x="1162" data-y="818" data-z="18" style="--z:18"><use href="#hex" x="1162" y="818"/></g>
 <g class="tile a" data-x="1318" data-y="818" data-z="18" style="--z:18"><use href="#hex" x="1318" y="818"/></g>
 </svg>
+<svg class="ly ico" viewBox="0 0 1240 900" aria-hidden="true"><g class="tile" data-own data-x="695" data-y="332" data-z="74" style="--z:74"><g transform="translate(695 332)"><rect x="-45.0" y="-150.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-46.7" y="-149.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-48.4" y="-148.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-50.1" y="-147.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-51.8" y="-146.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-53.5" y="-145.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-55.2" y="-144.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-56.9" y="-143.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-58.6" y="-142.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-60.3" y="-141.0" width="124" height="124" rx="28" fill="#07473f"/><image href="assets/ikon-monthly.png" x="-62" y="-140" width="124" height="124" style="clip-path:inset(0 round 28px)"/></g></g></svg>
+</div></div>
   </section>
 
   <!-- DAFTAR PRODUK. Aplikasi baru: salin satu <article class="panel">, ganti isi, gambar, dan href -->
@@ -315,6 +322,6 @@ if (['#monthly', '#langkah', '#video', '#fitur', '#privasi', '#tanya'].includes(
   <div class="guide"><span class="mobi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" aria-hidden="true"><defs><clipPath id="cHead4"><rect x="62" y="56" width="116" height="92" rx="30"/></clipPath><clipPath id="cBody4"><rect x="76" y="152" width="88" height="74" rx="26"/></clipPath></defs><ellipse class="shadow" cx="120" cy="258" rx="50" ry="7" fill="#000000" opacity="0.16"/><g class="body"><ellipse cx="120" cy="236" rx="16" ry="6" fill="#7FE0CF" opacity="0.85"/><g><path d="M72 176 Q52 184 48 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="45" cy="205" r="3.5" fill="#FFFFFF"/></g><g class="arm"><path d="M168 176 Q188 184 192 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="192" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="189" cy="205" r="3.5" fill="#FFFFFF"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="#0E7A6E"/><g clip-path="url(#cBody4)"><rect x="70" y="146" width="88" height="74" rx="26" fill="#159A8C"/><ellipse cx="96" cy="164" rx="18" ry="7" fill="#FFFFFF" opacity="0.22"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="92" y="168" width="56" height="44" rx="14" fill="#063E37"/><rect x="92" y="166" width="56" height="44" rx="14" fill="#0B6F62"/><g><path d="M106 194 V174 L120 188 L134 174 V194" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 203 H127" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/></g><rect x="108" y="146" width="24" height="9" fill="#085A50"/><line x1="120" y1="56" x2="120" y2="38" stroke="#0B6F62" stroke-width="5" stroke-linecap="round"/><g><circle cx="120" cy="28" r="9" fill="#9FF0DF" stroke="#0B6F62" stroke-width="2"/><circle cx="117" cy="25" r="3" fill="#FFFFFF"/></g><rect x="50" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="52" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="174" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="176" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="62" y="56" width="116" height="92" rx="30" fill="#1B8F82"/><g clip-path="url(#cHead4)"><rect x="56" y="50" width="116" height="92" rx="30" fill="#2BB3A5"/><ellipse cx="92" cy="66" rx="26" ry="8" fill="#FFFFFF" opacity="0.3"/></g><rect x="62" y="56" width="116" height="92" rx="30" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="74" y="70" width="92" height="66" rx="22" fill="#03201C"/><rect x="74" y="68" width="92" height="66" rx="22" fill="#06302B"/><path d="M84 80 Q90 74 104 74" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.18"/><g class="eyes"><g class="lids"><ellipse cx="100" cy="98" rx="9" ry="11" fill="#CFF5EC"/><ellipse cx="140" cy="98" rx="9" ry="11" fill="#CFF5EC"/><circle cx="103" cy="93" r="3" fill="#FFFFFF"/><circle cx="143" cy="93" r="3" fill="#FFFFFF"/></g><g class="happy" fill="none" stroke="#CFF5EC" stroke-width="5" stroke-linecap="round"><path d="M90 101Q100 88 110 101"/><path d="M130 101Q140 88 150 101"/></g></g><path d="M109 119 Q120 128 131 119" fill="none" stroke="#CFF5EC" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/><ellipse cx="154" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/></g></svg></span></div>
   <div class="halo" data-en="Hi!">Halo!</div>
 </div>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
