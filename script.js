@@ -1,8 +1,16 @@
 // Razen Labs: bahasa, pindah halaman, dan animasi saat digulir. Tanpa library, tanpa pelacak.
 {
 const root = document.documentElement;
-const $ = (s, el = document) => el.querySelector(s);
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const base = new URL('.', document.currentScript.src);          // folder utama website
+// Halaman yang tidak sedang dibuka ada di <template id="lain">. Disiapkan di sini, baru dipasang saat pindah halaman
+const slot = document.getElementById('lain');
+const spare = document.createElement('div');
+spare.append(document.importNode(slot.content, true));
+const $ = (s, el = document) => el.querySelector(s) || (el === document ? spare.querySelector(s) : null);
+const $$ = (s, el = document) => [...el.querySelectorAll(s), ...(el === document ? spare.querySelectorAll(s) : [])];
+// alamat dibuat lengkap, supaya tetap benar setelah alamat halaman berubah
+for (const [name, list] of [['href', $$('link[href]:not([rel=stylesheet])')], ['src', $$('img[src], source[src]')], ['poster', $$('video[poster]')], ['href', $$('a[href]:not([href^="#"]), image[href]')]])
+  list.forEach((el) => el.setAttribute(name, new URL(el.getAttribute(name), document.baseURI).href));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');   // pengguna minta animasi dikurangi
 let lang = 'id';
 
@@ -27,7 +35,7 @@ function setLang(next) {
 
 /* ---------- 2. Pindah halaman (klik produk) ---------- */
 const parts = ['langkah', 'video', 'fitur', 'privasi', 'tanya'];          // bagian di dalam halaman Monthly
-const pageOf = (hash) => (hash === 'monthly' || parts.includes(hash) ? 'monthly' : 'home');
+const viewOf = (url) => (url.pathname.slice(base.pathname.length).startsWith('monthly') ? 'monthly' : 'home');
 let homeScroll = null;                                // posisi gulir beranda sebelum produk dibuka
 
 function setTitle() {
@@ -36,27 +44,30 @@ function setTitle() {
     : 'Razen Labs';
 }
 
+let going = null;                                     // halaman yang sedang dituju
 function route() {
   const hash = location.hash.slice(1);
-  const view = pageOf(hash);
+  const view = viewOf(location);
+  if (view === 'home' && (hash === 'monthly' || parts.includes(hash))) return location.replace(new URL(`monthly/${hash === 'monthly' ? '' : `#${hash}`}`, base));   // tautan lama
+  if (view === going) return;
   if (stopHello) stopHello();                         // pindah lagi sebelum Mobi selesai
-  if (view === root.dataset.view) {
-    if (hash === 'monthly' || hash === 'beranda') scrollTo({ top: 0 });
-    return;
-  }
+  if (view === root.dataset.view) return;
   const from = clicked;
   clicked = null;
   if (view === 'monthly' && from && !calm.matches) return greetIn(from, hash);
   const swap = () => showPage(view, hash);
   $('.panel[data-app=monthly]').classList.add('pick');
   if (!document.startViewTransition || calm.matches) return swap();
+  going = view;
   root.classList.add('moving');
   document.startViewTransition(swap).finished.finally(() => root.classList.remove('moving'));
 }
 
 function showPage(view, hash) {
+  going = null;
+  if (spare.firstChild) slot.replaceWith(...spare.childNodes);
   root.dataset.view = view;
-  const part = hash !== view && document.getElementById(hash);
+  const part = hash && document.getElementById(hash);
   let top = part ? part.getBoundingClientRect().top + scrollY : 0;
   if (view === 'home' && homeScroll !== null) top = homeScroll;
   scrollTo({ top, behavior: 'instant' });
@@ -121,21 +132,31 @@ async function greetIn({ x, y }, hash) {
 hello.addEventListener('click', () => {
   if (!stopHello) return;
   stopHello();
-  if (root.dataset.view === 'home') showPage('monthly', 'monthly');
+  if (root.dataset.view === 'home') showPage('monthly', location.hash.slice(1));
 });
 
 addEventListener('hashchange', route);
+addEventListener('popstate', route);                  // tombol kembali dan maju
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
-  const to = a.getAttribute('href');
+  const a = e.target.closest('a[href]');
+  if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // buka di tab baru tetap berfungsi
+  const url = new URL(a.getAttribute('href'), document.baseURI);
+  if (url.origin !== base.origin || !/^(index\.html|monthly\/(index\.html)?)?$/.test(url.pathname.startsWith(base.pathname) ? url.pathname.slice(base.pathname.length) : '-')) return;
+  e.preventDefault();
+  if (viewOf(url) === root.dataset.view) {             // masih di halaman yang sama: cukup menggulir
+    const part = url.hash && document.getElementById(url.hash.slice(1));
+    if (url.hash !== location.hash) history.pushState(null, '', location.pathname + url.hash);
+    if (part) part.scrollIntoView(); else scrollTo({ top: 0 });
+    return;
+  }
   // simpan posisi sebelum pindah, supaya tombol kembali tepat ke tempat semula
-  if (root.dataset.view === 'home' && pageOf(to.slice(1)) === 'monthly') {
+  if (root.dataset.view === 'home') {
     homeScroll = scrollY;
     const r = a.getBoundingClientRect();               // lewat keyboard tidak ada titik klik: pakai tengah tombol
     clicked = e.detail ? { x: e.clientX, y: e.clientY } : { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   }
-  if (to === location.hash) { e.preventDefault(); const t = document.getElementById(to.slice(1)); t ? t.scrollIntoView() : scrollTo({ top: 0 }); }
+  history.pushState(null, '', url);
+  route();
 });
 
 /* ---------- 3. Animasi saat digulir ---------- */

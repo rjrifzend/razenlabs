@@ -1,11 +1,330 @@
 <!DOCTYPE html>
-<html lang="id">
+<!-- Dibuat otomatis dari index.html. Ubah index.html, bukan berkas ini. -->
+<html lang="id" data-view="monthly">
 <head>
 <meta charset="utf-8">
+<title>Monthly: Catatan Keuangan | Razen Labs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monthly, Razen Labs</title>
-<!-- Alamat pendek: .../monthly/ langsung membuka halaman Monthly -->
-<meta http-equiv="refresh" content="0; url=../#monthly">
+<meta name="description" content="Monthly, aplikasi Android untuk mencatat uang masuk dan keluar tiap bulan. Tanpa akun, tanpa iklan, dan datanya tetap di HP-mu. Segera hadir di Google Play.">
+<meta property="og:title" content="Monthly: Catatan Keuangan">
+<meta property="og:description" content="Monthly, aplikasi Android untuk mencatat uang masuk dan keluar tiap bulan. Tanpa akun, tanpa iklan, dan datanya tetap di HP-mu. Segera hadir di Google Play.">
+<meta property="og:url" content="https://razenlabs.app/monthly/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://razenlabs.app/assets/bagikan.jpg">
+<link rel="icon" type="image/png" href="../assets/razen-labs-ikon.png">
+<link rel="apple-touch-icon" href="../assets/razen-labs-ikon.png">
+<link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Setiap kali style.css atau script.js diubah, naikkan angka v= (juga di script.js di bagian bawah)
+     supaya browser pengunjung tidak memakai salinan lama -->
+<link rel="canonical" href="https://razenlabs.app/monthly/">
+<link rel="stylesheet" href="../style.css?v=7">
+<script>
+document.documentElement.classList.add('js');
+</script>
 </head>
-<body><a href="../#monthly">Buka halaman Monthly</a></body>
+<body>
+<!--
+  Cara mengubah teks: tulisan Indonesia ada di dalam tag, tulisan Inggris ada di data-en="...".
+  Selalu ubah keduanya.
+-->
+
+<!-- ==================== BERANDA ==================== -->
+<template id="lain">
+<div id="page-home">
+<header class="top wrap">
+  <a class="brand" href="../" aria-label="Razen Labs"><span>RA</span><svg class="mark" viewBox="104 82 304 348" aria-hidden="true"><path d="M108.58 205.60L108.58 170.95L256.00 85.90L403.42 170.95L224.50 306.40L403.42 306.40L403.42 341.05L256.00 426.10L108.58 341.05L287.50 205.60Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg><span>EN LABS</span></a>
+  <a href="#aplikasi" data-en="Apps">Aplikasi</a>
+  <a href="#tentang" data-en="About">Tentang</a>
+  <button class="lang" type="button">English</button>
+</header>
+<main>
+  <!-- PEMBUKA: tiap heksagon bisa jadi tempat satu aplikasi. Yang berwarna tosca = Monthly -->
+  <section class="hero">
+    <div class="wrap"><div class="intro">
+      <h1 tabindex="-1" data-en="Apps for everyday life">Aplikasi untuk urusan sehari-hari</h1>
+      <p data-en="Razen Labs makes Android apps. The first is Monthly, a money tracker that keeps your data on your phone.">Razen Labs membuat aplikasi Android. Yang pertama Monthly, catatan keuangan yang datanya tetap di HP-⁠mu.</p>
+      <a class="btn dark" href="#aplikasi" data-en="See the apps">Lihat aplikasi</a>
+    </div></div>
+    <div class="field" role="group" aria-label="Aplikasi Razen Labs" data-en-label="Razen Labs apps">
+<div>
+<!-- Empat lapisan terpisah: saat digulir yang digeser lapisannya, bukan tiap heksagon, supaya ringan di HP -->
+<svg class="ly back" viewBox="0 0 1240 900" aria-hidden="true"><defs><symbol id="hex" overflow="visible"><polygon class="s1" points="-78.2,27.1 0.0,54.2 0.0,574.2 -78.2,547.1"/><polygon class="s3" points="0.0,54.2 78.2,27.1 78.2,547.1 0.0,574.2"/><polygon class="cap" points="78.2,27.1 0.0,54.2 -78.2,27.1 -78.2,-27.1 -0.0,-54.2 78.2,-27.1"/></symbol></defs>
+<g class="tile a" data-x="695" data-y="170" data-z="42" style="--z:42"><use href="#hex" x="695" y="170"/></g>
+<g class="tile b" data-x="850" data-y="170" data-z="18" style="--z:18"><use href="#hex" x="850" y="170"/></g>
+<g class="tile a" data-x="1006" data-y="170" data-z="42" style="--z:42"><use href="#hex" x="1006" y="170"/></g>
+<g class="tile a" data-x="1162" data-y="170" data-z="30" style="--z:30"><use href="#hex" x="1162" y="170"/></g>
+<g class="tile a" data-x="1318" data-y="170" data-z="0" style="--z:0"><use href="#hex" x="1318" y="170"/></g>
+<g class="tile a" data-x="617" data-y="251" data-z="0" style="--z:0"><use href="#hex" x="617" y="251"/></g>
+<g class="tile a" data-x="773" data-y="251" data-z="30" style="--z:30"><use href="#hex" x="773" y="251"/></g>
+<g class="tile b" data-x="928" data-y="251" data-z="30" style="--z:30"><use href="#hex" x="928" y="251"/></g>
+<g class="tile b" data-x="1084" data-y="251" data-z="0" style="--z:0"><use href="#hex" x="1084" y="251"/></g>
+<g class="tile k" data-x="1240" data-y="251" data-z="8" style="--z:8"><use href="#hex" x="1240" y="251"/></g>
+<g class="tile b" data-x="539" data-y="332" data-z="0" style="--z:0"><use href="#hex" x="539" y="332"/></g>
+</svg>
+<svg class="ly own" viewBox="0 0 1240 900"><a class="tile m" href="./" aria-label="Monthly" data-x="695" data-y="332" data-z="74" style="--z:74"><use href="#hex" x="695" y="332"/><g transform="translate(695 332)"><ellipse class="cast" cx="8" cy="4" rx="58" ry="20"/><rect x="-62" y="-150" width="142" height="136" fill="none" pointer-events="all"/></g></a></svg>
+<svg class="ly front" viewBox="0 0 1240 900" aria-hidden="true">
+<g class="tile a" data-x="850" data-y="332" data-z="30" style="--z:30"><use href="#hex" x="850" y="332"/></g>
+<g class="tile a" data-x="1006" data-y="332" data-z="8" style="--z:8"><use href="#hex" x="1006" y="332"/></g>
+<g class="tile a" data-x="1162" data-y="332" data-z="8" style="--z:8"><use href="#hex" x="1162" y="332"/></g>
+<g class="tile b" data-x="1318" data-y="332" data-z="8" style="--z:8"><use href="#hex" x="1318" y="332"/></g>
+<g class="tile a" data-x="305" data-y="413" data-z="42" style="--z:42"><use href="#hex" x="305" y="413"/></g>
+<g class="tile a" data-x="461" data-y="413" data-z="8" style="--z:8"><use href="#hex" x="461" y="413"/></g>
+<g class="tile a" data-x="617" data-y="413" data-z="0" style="--z:0"><use href="#hex" x="617" y="413"/></g>
+<g class="tile a" data-x="773" data-y="413" data-z="8" style="--z:8"><use href="#hex" x="773" y="413"/></g>
+<g class="tile a" data-x="928" data-y="413" data-z="8" style="--z:8"><use href="#hex" x="928" y="413"/></g>
+<g class="tile a" data-x="1084" data-y="413" data-z="18" style="--z:18"><use href="#hex" x="1084" y="413"/></g>
+<g class="tile b" data-x="1240" data-y="413" data-z="8" style="--z:8"><use href="#hex" x="1240" y="413"/></g>
+<g class="tile a" data-x="227" data-y="494" data-z="8" style="--z:8"><use href="#hex" x="227" y="494"/></g>
+<g class="tile a" data-x="383" data-y="494" data-z="8" style="--z:8"><use href="#hex" x="383" y="494"/></g>
+<g class="tile a" data-x="539" data-y="494" data-z="18" style="--z:18"><use href="#hex" x="539" y="494"/></g>
+<g class="tile a" data-x="695" data-y="494" data-z="18" style="--z:18"><use href="#hex" x="695" y="494"/></g>
+<g class="tile k" data-x="850" data-y="494" data-z="46" style="--z:46"><use href="#hex" x="850" y="494"/><path class="onhex" transform="translate(850 494) scale(.37 .222) translate(-256 -256)" d="M108.58 205.60L108.58 170.95L256.00 85.90L403.42 170.95L224.50 306.40L403.42 306.40L403.42 341.05L256.00 426.10L108.58 341.05L287.50 205.60Z"/></g>
+<g class="tile a" data-x="1006" data-y="494" data-z="8" style="--z:8"><use href="#hex" x="1006" y="494"/></g>
+<g class="tile a" data-x="1162" data-y="494" data-z="0" style="--z:0"><use href="#hex" x="1162" y="494"/></g>
+<g class="tile b" data-x="1318" data-y="494" data-z="18" style="--z:18"><use href="#hex" x="1318" y="494"/></g>
+<g class="tile a" data-x="149" data-y="575" data-z="42" style="--z:42"><use href="#hex" x="149" y="575"/></g>
+<g class="tile b" data-x="305" data-y="575" data-z="42" style="--z:42"><use href="#hex" x="305" y="575"/></g>
+<g class="tile k" data-x="461" data-y="575" data-z="18" style="--z:18"><use href="#hex" x="461" y="575"/></g>
+<g class="tile a" data-x="617" data-y="575" data-z="0" style="--z:0"><use href="#hex" x="617" y="575"/></g>
+<g class="tile a" data-x="773" data-y="575" data-z="18" style="--z:18"><use href="#hex" x="773" y="575"/></g>
+<g class="tile b" data-x="928" data-y="575" data-z="30" style="--z:30"><use href="#hex" x="928" y="575"/></g>
+<g class="tile a" data-x="1084" data-y="575" data-z="18" style="--z:18"><use href="#hex" x="1084" y="575"/></g>
+<g class="tile a" data-x="1240" data-y="575" data-z="30" style="--z:30"><use href="#hex" x="1240" y="575"/></g>
+<g class="tile a" data-x="227" data-y="656" data-z="18" style="--z:18"><use href="#hex" x="227" y="656"/></g>
+<g class="tile a" data-x="383" data-y="656" data-z="18" style="--z:18"><use href="#hex" x="383" y="656"/></g>
+<g class="tile b" data-x="539" data-y="656" data-z="0" style="--z:0"><use href="#hex" x="539" y="656"/></g>
+<g class="tile a" data-x="695" data-y="656" data-z="30" style="--z:30"><use href="#hex" x="695" y="656"/></g>
+<g class="tile b" data-x="850" data-y="656" data-z="30" style="--z:30"><use href="#hex" x="850" y="656"/></g>
+<g class="tile a" data-x="1006" data-y="656" data-z="0" style="--z:0"><use href="#hex" x="1006" y="656"/></g>
+<g class="tile k" data-x="1162" data-y="656" data-z="0" style="--z:0"><use href="#hex" x="1162" y="656"/></g>
+<g class="tile b" data-x="1318" data-y="656" data-z="8" style="--z:8"><use href="#hex" x="1318" y="656"/></g>
+<g class="tile a" data-x="149" data-y="737" data-z="8" style="--z:8"><use href="#hex" x="149" y="737"/></g>
+<g class="tile a" data-x="305" data-y="737" data-z="8" style="--z:8"><use href="#hex" x="305" y="737"/></g>
+<g class="tile b" data-x="461" data-y="737" data-z="18" style="--z:18"><use href="#hex" x="461" y="737"/></g>
+<g class="tile b" data-x="617" data-y="737" data-z="18" style="--z:18"><use href="#hex" x="617" y="737"/></g>
+<g class="tile k" data-x="773" data-y="737" data-z="18" style="--z:18"><use href="#hex" x="773" y="737"/></g>
+<g class="tile a" data-x="928" data-y="737" data-z="30" style="--z:30"><use href="#hex" x="928" y="737"/></g>
+<g class="tile b" data-x="1084" data-y="737" data-z="42" style="--z:42"><use href="#hex" x="1084" y="737"/></g>
+<g class="tile a" data-x="1240" data-y="737" data-z="18" style="--z:18"><use href="#hex" x="1240" y="737"/></g>
+<g class="tile a" data-x="227" data-y="818" data-z="0" style="--z:0"><use href="#hex" x="227" y="818"/></g>
+<g class="tile b" data-x="383" data-y="818" data-z="18" style="--z:18"><use href="#hex" x="383" y="818"/></g>
+<g class="tile a" data-x="539" data-y="818" data-z="42" style="--z:42"><use href="#hex" x="539" y="818"/></g>
+<g class="tile a" data-x="695" data-y="818" data-z="8" style="--z:8"><use href="#hex" x="695" y="818"/></g>
+<g class="tile b" data-x="850" data-y="818" data-z="18" style="--z:18"><use href="#hex" x="850" y="818"/></g>
+<g class="tile a" data-x="1006" data-y="818" data-z="42" style="--z:42"><use href="#hex" x="1006" y="818"/></g>
+<g class="tile b" data-x="1162" data-y="818" data-z="18" style="--z:18"><use href="#hex" x="1162" y="818"/></g>
+<g class="tile a" data-x="1318" data-y="818" data-z="18" style="--z:18"><use href="#hex" x="1318" y="818"/></g>
+</svg>
+<svg class="ly ico" viewBox="0 0 1240 900" aria-hidden="true"><g class="tile" data-own data-x="695" data-y="332" data-z="74" style="--z:74"><g transform="translate(695 332)"><rect x="-45.0" y="-150.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-46.7" y="-149.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-48.4" y="-148.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-50.1" y="-147.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-51.8" y="-146.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-53.5" y="-145.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-55.2" y="-144.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-56.9" y="-143.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-58.6" y="-142.0" width="124" height="124" rx="28" fill="#07473f"/><rect x="-60.3" y="-141.0" width="124" height="124" rx="28" fill="#07473f"/><image href="../assets/ikon-monthly.png" x="-62" y="-140" width="124" height="124" style="clip-path:inset(0 round 28px)"/></g></g></svg>
+</div></div>
+  </section>
+
+  <!-- DAFTAR PRODUK. Aplikasi baru: salin satu <article class="panel">, ganti isi, gambar, dan href -->
+  <section id="aplikasi" aria-label="Aplikasi">
+    <article class="panel" data-scroll="enter" data-app="monthly">
+      <div class="panel-in">
+        <div class="about-app">
+          <img class="icon" src="../assets/ikon-monthly.png" alt="" width="256" height="256">
+          <h2>Monthly</h2>
+          <p data-en="Track the money that comes in and goes out each month. No account, no ads, and your data stays on your phone.">Catat uang masuk dan keluar tiap bulan. Tanpa akun, tanpa iklan, dan datanya tetap di HP-⁠mu.</p>
+          <a class="btn" href="./" data-en="View Monthly">Lihat Monthly</a>
+          <p class="status" data-en="For Android. Coming soon to Google Play.">Untuk Android. Segera hadir di Google Play.</p>
+        </div>
+        <div class="fan">
+          <div class="dev l"><div class="phone"><img src="../assets/04-budget.webp" alt="" width="720" height="1280"></div></div>
+          <div class="dev r"><div class="phone"><img src="../assets/03-grafik.webp" alt="" width="720" height="1280"></div></div>
+          <div class="dev c"><div class="phone"><img src="../assets/01-beranda.webp" alt="Layar utama Monthly" data-en-alt="Monthly home screen" width="720" height="1280"></div></div>
+        </div>
+        <span class="mobi buddy" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" aria-hidden="true"><defs><clipPath id="cHead2"><rect x="62" y="56" width="116" height="92" rx="30"/></clipPath><clipPath id="cBody2"><rect x="76" y="152" width="88" height="74" rx="26"/></clipPath></defs><ellipse class="shadow" cx="120" cy="258" rx="50" ry="7" fill="#000000" opacity="0.16"/><g class="body"><ellipse cx="120" cy="236" rx="16" ry="6" fill="#7FE0CF" opacity="0.85"/><g><path d="M72 176 Q52 184 48 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="45" cy="205" r="3.5" fill="#FFFFFF"/></g><g class="arm"><path d="M168 176 Q188 184 192 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="192" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="189" cy="205" r="3.5" fill="#FFFFFF"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="#0E7A6E"/><g clip-path="url(#cBody2)"><rect x="70" y="146" width="88" height="74" rx="26" fill="#159A8C"/><ellipse cx="96" cy="164" rx="18" ry="7" fill="#FFFFFF" opacity="0.22"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="92" y="168" width="56" height="44" rx="14" fill="#063E37"/><rect x="92" y="166" width="56" height="44" rx="14" fill="#0B6F62"/><g><path d="M106 194 V174 L120 188 L134 174 V194" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 203 H127" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/></g><rect x="108" y="146" width="24" height="9" fill="#085A50"/><line x1="120" y1="56" x2="120" y2="38" stroke="#0B6F62" stroke-width="5" stroke-linecap="round"/><g><circle cx="120" cy="28" r="9" fill="#9FF0DF" stroke="#0B6F62" stroke-width="2"/><circle cx="117" cy="25" r="3" fill="#FFFFFF"/></g><rect x="50" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="52" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="174" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="176" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="62" y="56" width="116" height="92" rx="30" fill="#1B8F82"/><g clip-path="url(#cHead2)"><rect x="56" y="50" width="116" height="92" rx="30" fill="#2BB3A5"/><ellipse cx="92" cy="66" rx="26" ry="8" fill="#FFFFFF" opacity="0.3"/></g><rect x="62" y="56" width="116" height="92" rx="30" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="74" y="70" width="92" height="66" rx="22" fill="#03201C"/><rect x="74" y="68" width="92" height="66" rx="22" fill="#06302B"/><path d="M84 80 Q90 74 104 74" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.18"/><g class="eyes"><g class="lids"><ellipse cx="100" cy="98" rx="9" ry="11" fill="#CFF5EC"/><ellipse cx="140" cy="98" rx="9" ry="11" fill="#CFF5EC"/><circle cx="103" cy="93" r="3" fill="#FFFFFF"/><circle cx="143" cy="93" r="3" fill="#FFFFFF"/></g><g class="happy" fill="none" stroke="#CFF5EC" stroke-width="5" stroke-linecap="round"><path d="M90 101Q100 88 110 101"/><path d="M130 101Q140 88 150 101"/></g></g><path d="M109 119 Q120 128 131 119" fill="none" stroke="#CFF5EC" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/><ellipse cx="154" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/></g></svg></span>
+      </div>
+    </article>
+  </section>
+
+  <section id="tentang" class="wrap split">
+    <h2 data-en="About Razen Labs">Tentang Razen Labs</h2>
+    <div class="lead">
+      <p data-en="Razen Labs is an app developer from Indonesia. Monthly is our first app, and the next ones will appear on this page.">Razen Labs adalah pengembang aplikasi dari Indonesia. Monthly adalah aplikasi pertama kami, dan yang berikutnya akan muncul di halaman ini.</p>
+      <p data-en="Every app gets its own page showing what it does, what it looks like, and how your data is handled.">Setiap aplikasi punya halaman sendiri yang menjelaskan kegunaannya, tampilannya, dan bagaimana datamu diperlakukan.</p>
+    </div>
+  </section>
+</main>
+</div>
+</template>
+
+<!-- ==================== HALAMAN MONTHLY ==================== -->
+<div id="page-monthly">
+<div class="slab" data-scroll="leave">
+  <header class="top wrap">
+    <a class="brand" href="../#aplikasi" aria-label="Razen Labs"><span>RA</span><svg class="mark" viewBox="104 82 304 348" aria-hidden="true"><path d="M108.58 205.60L108.58 170.95L256.00 85.90L403.42 170.95L224.50 306.40L403.42 306.40L403.42 341.05L256.00 426.10L108.58 341.05L287.50 205.60Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg><span>EN LABS</span></a>
+    <a href="#fitur" data-en="Features">Fitur</a>
+    <a href="#video" data-en="Video">Video</a>
+    <a href="#privasi" data-en="Privacy">Privasi</a>
+    <a href="#tanya" data-en="Questions">Tanya jawab</a>
+    <button class="lang" type="button">English</button>
+  </header>
+  <div class="m-hero wrap">
+    <div>
+      <div class="m-name"><img src="../assets/ikon-monthly.png" alt="" width="256" height="256">Monthly</div>
+      <h1 tabindex="-1" data-en="Track your money, keep your data on your phone">Catat keuangan, datamu tetap di HP-⁠mu</h1>
+      <p data-en="An Android app for tracking monthly income and spending. No account and no ads.">Aplikasi Android untuk mencatat uang masuk dan keluar tiap bulan. Tanpa akun dan tanpa iklan.</p>
+      <!-- SETELAH RILIS: ganti baris ini dengan tautan Google Play -->
+      <p class="soon" data-en="Coming soon to Google Play">Segera hadir di Google Play</p>
+    </div>
+    <div class="m-shot"><button class="mobi buddy" type="button" aria-label="Sapa Mobi" data-en-label="Say hi to Mobi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" aria-hidden="true"><defs><clipPath id="cHead3"><rect x="62" y="56" width="116" height="92" rx="30"/></clipPath><clipPath id="cBody3"><rect x="76" y="152" width="88" height="74" rx="26"/></clipPath></defs><ellipse class="shadow" cx="120" cy="258" rx="50" ry="7" fill="#000000" opacity="0.16"/><g class="body"><ellipse cx="120" cy="236" rx="16" ry="6" fill="#7FE0CF" opacity="0.85"/><g><path d="M72 176 Q52 184 48 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="45" cy="205" r="3.5" fill="#FFFFFF"/></g><g class="arm"><path d="M168 176 Q188 184 192 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="192" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="189" cy="205" r="3.5" fill="#FFFFFF"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="#0E7A6E"/><g clip-path="url(#cBody3)"><rect x="70" y="146" width="88" height="74" rx="26" fill="#159A8C"/><ellipse cx="96" cy="164" rx="18" ry="7" fill="#FFFFFF" opacity="0.22"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="92" y="168" width="56" height="44" rx="14" fill="#063E37"/><rect x="92" y="166" width="56" height="44" rx="14" fill="#0B6F62"/><g><path d="M106 194 V174 L120 188 L134 174 V194" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 203 H127" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/></g><rect x="108" y="146" width="24" height="9" fill="#085A50"/><line x1="120" y1="56" x2="120" y2="38" stroke="#0B6F62" stroke-width="5" stroke-linecap="round"/><g><circle cx="120" cy="28" r="9" fill="#9FF0DF" stroke="#0B6F62" stroke-width="2"/><circle cx="117" cy="25" r="3" fill="#FFFFFF"/></g><rect x="50" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="52" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="174" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="176" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="62" y="56" width="116" height="92" rx="30" fill="#1B8F82"/><g clip-path="url(#cHead3)"><rect x="56" y="50" width="116" height="92" rx="30" fill="#2BB3A5"/><ellipse cx="92" cy="66" rx="26" ry="8" fill="#FFFFFF" opacity="0.3"/></g><rect x="62" y="56" width="116" height="92" rx="30" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="74" y="70" width="92" height="66" rx="22" fill="#03201C"/><rect x="74" y="68" width="92" height="66" rx="22" fill="#06302B"/><path d="M84 80 Q90 74 104 74" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.18"/><g class="eyes"><g class="lids"><ellipse cx="100" cy="98" rx="9" ry="11" fill="#CFF5EC"/><ellipse cx="140" cy="98" rx="9" ry="11" fill="#CFF5EC"/><circle cx="103" cy="93" r="3" fill="#FFFFFF"/><circle cx="143" cy="93" r="3" fill="#FFFFFF"/></g><g class="happy" fill="none" stroke="#CFF5EC" stroke-width="5" stroke-linecap="round"><path d="M90 101Q100 88 110 101"/><path d="M130 101Q140 88 150 101"/></g></g><path d="M109 119 Q120 128 131 119" fill="none" stroke="#CFF5EC" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/><ellipse cx="154" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/></g></svg></button><div class="dev"><div class="phone"><img src="../assets/01-beranda.webp" alt="Layar utama Monthly: saldo bulan ini, uang masuk, dan uang keluar" data-en-alt="Monthly home screen: this month's balance, money in and money out" width="720" height="1280"></div></div></div>
+  </div>
+</div>
+<main>
+  <section class="mobi-sec">
+    <div class="mobi-in wrap">
+      <button class="mobi main" type="button" aria-label="Sapa Mobi" data-en-label="Say hi to Mobi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" aria-hidden="true"><defs><clipPath id="cHead"><rect x="62" y="56" width="116" height="92" rx="30"/></clipPath><clipPath id="cBody"><rect x="76" y="152" width="88" height="74" rx="26"/></clipPath></defs><ellipse class="shadow" cx="120" cy="258" rx="50" ry="7" fill="#000000" opacity="0.16"/><g class="body"><ellipse cx="120" cy="236" rx="16" ry="6" fill="#7FE0CF" opacity="0.85"/><g><path d="M72 176 Q52 184 48 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="45" cy="205" r="3.5" fill="#FFFFFF"/></g><g class="arm"><path d="M168 176 Q188 184 192 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="192" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="189" cy="205" r="3.5" fill="#FFFFFF"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="#0E7A6E"/><g clip-path="url(#cBody)"><rect x="70" y="146" width="88" height="74" rx="26" fill="#159A8C"/><ellipse cx="96" cy="164" rx="18" ry="7" fill="#FFFFFF" opacity="0.22"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="92" y="168" width="56" height="44" rx="14" fill="#063E37"/><rect x="92" y="166" width="56" height="44" rx="14" fill="#0B6F62"/><g><path d="M106 194 V174 L120 188 L134 174 V194" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 203 H127" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/></g><rect x="108" y="146" width="24" height="9" fill="#085A50"/><line x1="120" y1="56" x2="120" y2="38" stroke="#0B6F62" stroke-width="5" stroke-linecap="round"/><g><circle cx="120" cy="28" r="9" fill="#9FF0DF" stroke="#0B6F62" stroke-width="2"/><circle cx="117" cy="25" r="3" fill="#FFFFFF"/></g><rect x="50" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="52" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="174" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="176" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="62" y="56" width="116" height="92" rx="30" fill="#1B8F82"/><g clip-path="url(#cHead)"><rect x="56" y="50" width="116" height="92" rx="30" fill="#2BB3A5"/><ellipse cx="92" cy="66" rx="26" ry="8" fill="#FFFFFF" opacity="0.3"/></g><rect x="62" y="56" width="116" height="92" rx="30" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="74" y="70" width="92" height="66" rx="22" fill="#03201C"/><rect x="74" y="68" width="92" height="66" rx="22" fill="#06302B"/><path d="M84 80 Q90 74 104 74" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.18"/><g class="eyes"><g class="lids"><ellipse cx="100" cy="98" rx="9" ry="11" fill="#CFF5EC"/><ellipse cx="140" cy="98" rx="9" ry="11" fill="#CFF5EC"/><circle cx="103" cy="93" r="3" fill="#FFFFFF"/><circle cx="143" cy="93" r="3" fill="#FFFFFF"/></g><g class="happy" fill="none" stroke="#CFF5EC" stroke-width="5" stroke-linecap="round"><path d="M90 101Q100 88 110 101"/><path d="M130 101Q140 88 150 101"/></g></g><path d="M109 119 Q120 128 131 119" fill="none" stroke="#CFF5EC" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/><ellipse cx="154" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/></g></svg></button>
+      <div class="talk">
+        <h2 data-en="Write it your way, Mobi records it">Tulis seperti biasa, Mobi yang mencatat</h2>
+        <p data-en="Mobi reads your sentence right on your phone, in Indonesian. Pick an example.">Mobi membaca kalimatmu langsung di HP. Pilih satu contoh.</p>
+        <div class="typed" aria-hidden="true">beli kopi 25 ribu</div>
+        <div class="chips">
+          <button type="button" aria-pressed="true" lang="id">beli kopi 25 ribu</button>
+          <button type="button" aria-pressed="false" lang="id">gaji 5 juta</button>
+          <button type="button" aria-pressed="false" lang="id">kopi 25</button>
+        </div>
+        <div class="answer" aria-live="polite"><strong>Tercatat! Rp 25.000</strong><span>Masuk ke pengeluaran, kategori Makan.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec wrap" aria-label="Sekilas Monthly">
+    <dl>
+      <div><dt data-en="Price">Harga</dt><dd data-en="Free to record, no ads">Mencatat gratis, tanpa iklan</dd></div>
+      <div><dt data-en="Device">Perangkat</dt><dd data-en="Android 7.0 or newer">Android 7.0 ke atas</dd></div>
+      <div><dt data-en="Internet">Internet</dt><dd data-en="Not needed">Tidak diperlukan</dd></div>
+      <div><dt data-en="Account">Akun</dt><dd data-en="No sign-up">Tidak perlu mendaftar</dd></div>
+      <div><dt data-en="Language">Bahasa</dt><dd data-en="Indonesian and English">Indonesia dan Inggris</dd></div>
+      <div><dt data-en="Status">Status</dt><dd data-en="In testing">Tahap pengujian</dd></div>
+    </dl>
+  </section>
+
+  <section id="langkah" class="how wrap">
+    <h2 data-en="Record your first transaction">Catat transaksi pertamamu</h2>
+    <ol>
+      <li><b class="num">1</b><h3 data-en="Tap the + button">Ketuk tombol +</h3><p data-en="It sits at the bottom centre of the screen.">Letaknya di tengah bawah layar.</p></li>
+      <li><b class="num">2</b><h3 data-en="Enter the amount">Isi nominalnya</h3><p data-en="Choose spending or income, then type the amount.">Pilih pengeluaran atau pemasukan, lalu ketik jumlahnya.</p></li>
+      <li><b class="num">3</b><h3 data-en="Pick a category">Pilih kategori</h3><p data-en="Food, transport, salary, or a category of your own.">Makan, transportasi, gaji, atau kategori buatanmu sendiri.</p></li>
+      <li><b class="num">4</b><h3 data-en="Save">Simpan</h3><p data-en="The time is recorded for you, and this month's balance updates right away.">Jamnya tercatat otomatis, dan saldo bulan ini langsung berubah.</p></li>
+    </ol>
+  </section>
+
+  <!-- Video. kenalan.mp4 = pengenalan; dua lainnya cerita pendek Mobi. Tutorial berikutnya: salin satu <figure> -->
+  <section id="video" class="films">
+    <div class="wrap">
+      <div class="films-text">
+        <h2 data-en="Meet Monthly on video">Kenalan lewat video</h2>
+        <p data-en="Start with a quick introduction, then two short stories from Mobi.">Mulai dari perkenalan singkat, lalu dua cerita pendek dari Mobi.</p>
+      </div>
+      <figure>
+        <div class="phone"><video controls playsinline preload="none" poster="../video/kenalan.webp" width="720" height="1280"><source src="../video/kenalan.mp4" type="video/mp4"></video></div>
+        <figcaption><b data-en="Meet Monthly">Kenalan dengan Monthly</b><span data-en="31 seconds, in Indonesian. What Monthly does and how it looks.">31 detik. Apa saja yang bisa dilakukan Monthly dan seperti apa tampilannya.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><video controls playsinline preload="none" poster="../video/laporan.webp" width="720" height="1280"><source src="../video/laporan.mp4" type="video/mp4"></video></div>
+        <figcaption><b data-en="Where did my money go?">Ke mana uangku pergi?</b><span data-en="21 seconds, in Indonesian. Mobi finds out why payday money disappears.">21 detik. Mobi mencari tahu kenapa gaji cepat habis.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><video controls playsinline preload="none" poster="../video/privasi.webp" width="720" height="1280"><source src="../video/privasi.mp4" type="video/mp4"></video></div>
+        <figcaption><b data-en="Your data stays on your phone">Datamu tetap di HP-⁠mu</b><span data-en="22 seconds, in Indonesian. No account, no ads, and a PIN lock.">22 detik. Tanpa akun, tanpa iklan, dan bisa dikunci dengan PIN.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="fitur">
+    <div class="feat-head wrap"><h2 data-en="See where your money goes">Lihat ke mana uangmu pergi</h2></div>
+    <div class="feat">
+      <div class="shots"><div class="dev"><div class="phone">
+        <img src="../assets/04-budget.webp" alt="Layar Budget" data-en-alt="Budget screen" width="720" height="1280">
+        <img class="next" src="../assets/05-tagihan.webp" alt="Layar Tagihan" data-en-alt="Bills screen" width="720" height="1280">
+        <img class="next" src="../assets/03-grafik.webp" alt="Layar Laporan" data-en-alt="Report screen" width="720" height="1280">
+        <img class="next" src="../assets/06-riwayat.webp" alt="Layar Riwayat" data-en-alt="History screen" width="720" height="1280">
+        <img class="next" src="../assets/07-hutang.webp" alt="Layar Hutang dan piutang" data-en-alt="Debts and loans screen" width="720" height="1280">
+      </div></div></div>
+      <ul class="steps">
+        <li class="on"><h3 data-en="A budget for each category">Budget per kategori</h3><p data-en="Set a limit for food, shopping and more. Monthly shows what's left and how much is safe to spend each day.">Tentukan batas untuk makan, belanja, dan lainnya. Monthly menunjukkan sisanya dan berapa yang aman dipakai per hari.</p><ul><li data-en="Set a different budget each month, or copy last month.">Budget bisa berbeda tiap bulan, atau disalin dari bulan lalu.</li><li data-en="Categories that reach 80% are flagged first.">Kategori yang sudah terpakai 80% ditandai lebih dulu.</li></ul></li>
+        <li><h3 data-en="Bills before they're due">Tagihan sebelum jatuh tempo</h3><p data-en="Save a monthly bill once. Mobi reminds you before the due date.">Simpan tagihan bulanan sekali saja. Mobi mengingatkanmu sebelum tanggalnya.</p><ul><li data-en="Reminders come the day before and on the due date.">Diingatkan sehari sebelumnya dan pada hari jatuh tempo.</li><li data-en="Regular transactions, such as salary, can be recorded for you.">Transaksi rutin, seperti gaji, bisa tercatat otomatis.</li></ul></li>
+        <li><h3 data-en="Monthly reports">Laporan bulanan</h3><p data-en="See your biggest category, your daily average, and how it compares with last month.">Lihat kategori terbesar, rata-rata per hari, dan perbandingannya dengan bulan lalu.</p><ul><li data-en="Includes a chart of the last 6 months.">Ada grafik tren 6 bulan terakhir.</li><li data-en="Reports can be saved as PDF.">Laporan bisa disimpan sebagai PDF.</li></ul></li>
+        <li><h3 data-en="History you can search">Riwayat yang mudah dicari</h3><p data-en="Transactions are grouped by day. Search by note or category.">Transaksi tersusun per hari. Cari lewat catatan atau kategori.</p><ul><li data-en="Filter by type, category, date or amount.">Saring menurut jenis, kategori, tanggal, atau nominal.</li><li data-en="The total of your search is added up for you.">Total dari hasil pencarian langsung dihitung.</li></ul></li>
+        <li><h3 data-en="Debts and loans">Hutang dan piutang</h3><p data-en="Record who borrowed, how much, and when it is due.">Catat siapa yang meminjam, berapa, dan kapan jatuh temponya.</p><ul><li data-en="Payments can be split, and the rest is worked out for you.">Pembayaran bisa dicicil, dan sisanya dihitung otomatis.</li><li data-en="Link it to a wallet, or keep it as a note only.">Boleh dihubungkan ke dompet, boleh juga hanya catatan.</li></ul></li>
+      </ul>
+    </div>
+    <div class="more wrap">
+      <h2 data-en="Also in Monthly">Juga ada di Monthly</h2>
+      <ul>
+        <li><b data-en="Receipt scan">Scan struk</b><span data-en="Photograph a receipt and the amount, date and shop name are filled in. You check them and pick a category.">Foto struk belanja, lalu nominal, tanggal, dan nama toko terisi sendiri. Kamu tinggal memeriksa dan memilih kategori.</span></li>
+        <li><b data-en="Wallets">Dompet</b><span data-en="Keep cash, bank and e-wallet apart, each with its own balance. Moving money between them is recorded as a transfer.">Pisahkan tunai, bank, dan e-wallet, masing-masing dengan saldonya. Pindah uang antar dompet dicatat sebagai transfer.</span></li>
+        <li><b data-en="Your own categories">Kategori sendiri</b><span data-en="Use built-in categories such as Food and Transport, or add ones that fit your habits.">Pakai kategori bawaan seperti Makan dan Transportasi, atau tambahkan yang sesuai kebiasaanmu.</span></li>
+        <li><b data-en="App lock">Kunci aplikasi</b><span data-en="Open it with a PIN or fingerprint. If you forget the PIN, a recovery code opens it.">Buka dengan PIN atau sidik jari. Kalau lupa PIN, kode pemulihan bisa membukanya.</span></li>
+        <li><b data-en="Backup">Cadangan</b><span data-en="Save everything to one file and restore it any time, even on a new phone.">Simpan semua data ke satu file, lalu pulihkan kapan saja, termasuk di HP baru.</span></li>
+        <li><b data-en="CSV and PDF export">Ekspor CSV dan PDF</b><span data-en="CSV files open in Excel. Monthly reports come as PDF.">File CSV bisa dibuka di Excel. Laporan bulanan tersedia dalam bentuk PDF.</span></li>
+        <li><b data-en="Notes from Mobi">Info dari Mobi</b><span data-en="Tap Mobi on the home screen for short notes about your money this month.">Ketuk Mobi di Beranda untuk melihat info singkat tentang keuanganmu bulan ini.</span></li>
+        <li><b data-en="Look and language">Tampilan dan bahasa</b><span data-en="Light and dark themes, in Indonesian and English.">Tema terang dan gelap, dalam bahasa Indonesia dan Inggris.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="privasi" class="privacy wrap">
+    <h2 class="words" data-en="We never receive your financial records">Kami tidak menerima catatan keuanganmu</h2>
+    <div class="facts">
+      <p data-en="Monthly has no server and doesn't ask for internet permission. Everything you record is stored on your own phone.">Monthly tidak punya server dan tidak meminta izin internet. Semua yang kamu catat disimpan di HP-⁠mu sendiri.</p>
+      <p data-en="Backup, CSV and PDF files only go where you send them. They aren't encrypted, so keep them somewhere safe.">File cadangan, CSV, dan PDF hanya pergi ke tempat yang kamu pilih. File itu tidak dienkripsi, jadi simpan di tempat yang aman.</p>
+      <p data-en="Receipts are read with Google ML Kit. Google services on your phone may send technical data, such as the phone model, to Google.">Struk dibaca dengan Google ML Kit. Layanan Google di HP bisa mengirim data teknis, seperti model HP, ke Google.</p>
+    </div>
+    <div class="perms">
+      <h3 data-en="Permissions it uses">Izin yang dipakai</h3>
+      <dl>
+        <div><dt data-en="Camera">Kamera</dt><dd data-en="Scanning receipts.">Memindai struk.</dd></div>
+        <div><dt data-en="Notifications and vibration">Notifikasi dan getar</dt><dd data-en="Bill reminders.">Pengingat tagihan.</dd></div>
+        <div><dt data-en="Biometrics">Biometrik</dt><dd data-en="Unlocking with a fingerprint, or your face if the phone supports it.">Membuka kunci dengan sidik jari, atau wajah kalau HP mendukung.</dd></div>
+        <div><dt data-en="Run after startup">Berjalan setelah HP menyala</dt><dd data-en="Setting reminders again.">Memasang kembali jadwal pengingat.</dd></div>
+      </dl>
+      <p data-en="You can refuse camera and notifications. Recording by hand still works.">Kamera dan notifikasi boleh kamu tolak. Mencatat secara manual tetap bisa.</p>
+    </div>
+    <a href="https://rjrifzend.github.io/monthly-privacy/" data-en="Read the full privacy policy">Baca kebijakan privasi lengkap</a>
+  </section>
+
+  <section id="tanya" class="wrap split">
+    <h2 data-en="Questions and answers">Tanya jawab</h2>
+    <div>
+      <details open><summary data-en="What if I change phones?">Bagaimana kalau aku ganti HP?</summary><p data-en="Make a backup file on the old phone, move it to the new one, then restore it in Monthly. Without a backup your records won't move, because we don't have a copy.">Buat file cadangan di HP lama, pindahkan ke HP baru, lalu pulihkan di Monthly. Tanpa cadangan, catatan tidak ikut pindah karena kami tidak menyimpannya.</p></details>
+      <details><summary data-en="Does it need an internet connection?">Apakah harus terhubung ke internet?</summary><p data-en="No. Recording, reports and Mobi all work offline.">Tidak. Mencatat, melihat laporan, dan memakai Mobi berjalan tanpa internet.</p></details>
+      <details><summary data-en="Is it free?">Apakah gratis?</summary><p data-en="Yes, recording in Monthly is free and has no ads.">Ya, mencatat di Monthly gratis dan tanpa iklan.</p></details>
+      <details><summary data-en="Which phones are supported?">HP apa yang didukung?</summary><p data-en="Phones with Android 7.0 or newer. Monthly isn't available for iPhone yet.">HP dengan Android 7.0 ke atas. Monthly belum tersedia untuk iPhone.</p></details>
+      <details><summary data-en="Does Monthly connect to my bank account?">Apakah Monthly terhubung ke rekening bank?</summary><p data-en="No. Monthly only records what you enter, and it cannot move money.">Tidak. Monthly hanya mencatat apa yang kamu masukkan, dan tidak bisa memindahkan uang.</p></details>
+      <details><summary data-en="What if I forget my PIN?">Bagaimana kalau lupa PIN?</summary><p data-en="Use the recovery code you saved. Without it, the only way in is to erase all data in Monthly, so keep the code safe and make backups.">Pakai kode pemulihan yang kamu simpan. Tanpa kode itu, satu-satunya cara adalah menghapus semua data di Monthly, jadi simpan kodenya dan buat cadangan.</p></details>
+      <details><summary data-en="When can I download Monthly?">Kapan Monthly bisa diunduh?</summary><p data-en="Monthly is being tried out by a group of testers on Google Play. Once it is released, the download link will appear on this page.">Monthly sedang diuji oleh sekelompok penguji di Google Play. Setelah rilis, tautan unduhnya muncul di halaman ini.</p></details>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- ==================== KAKI HALAMAN ==================== -->
+<footer class="wrap">
+  <!-- Nama besar: huruf Z diganti logo. Dua lapis (redup dan menyala) + Mobi, digerakkan oleh script.js bagian 7 -->
+  <div class="sign" role="img" aria-label="Razen Labs"><div class="stage" aria-hidden="true">
+    <div class="dim"><div class="name"><b>R</b><b>A</b><svg class="mark" viewBox="104 82 304 348" aria-hidden="true"><path d="M108.58 205.60L108.58 170.95L256.00 85.90L403.42 170.95L224.50 306.40L403.42 306.40L403.42 341.05L256.00 426.10L108.58 341.05L287.50 205.60Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg><b>E</b><b>N</b><i></i><b>L</b><b>A</b><b>B</b><b>S</b></div></div>
+    <div class="lit"><div class="name"><b>R</b><b>A</b><svg class="mark" viewBox="104 82 304 348" aria-hidden="true"><path d="M108.58 205.60L108.58 170.95L256.00 85.90L403.42 170.95L224.50 306.40L403.42 306.40L403.42 341.05L256.00 426.10L108.58 341.05L287.50 205.60Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg><b>E</b><b>N</b><i></i><b>L</b><b>A</b><b>B</b><b>S</b></div></div>
+    <div class="run"><div class="jump"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" aria-hidden="true"><defs><clipPath id="cHead5"><rect x="62" y="56" width="116" height="92" rx="30"/></clipPath><clipPath id="cBody5"><rect x="76" y="152" width="88" height="74" rx="26"/></clipPath></defs><ellipse class="shadow" cx="120" cy="258" rx="50" ry="7" fill="#000000" opacity="0.16"/><g class="body"><ellipse cx="120" cy="236" rx="16" ry="6" fill="#7FE0CF" opacity="0.85"/><g class="arm2"><path d="M72 176 Q52 184 48 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="45" cy="205" r="3.5" fill="#FFFFFF"/></g><g class="arm"><path d="M168 176 Q188 184 192 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="192" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="189" cy="205" r="3.5" fill="#FFFFFF"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="#0E7A6E"/><g clip-path="url(#cBody5)"><rect x="70" y="146" width="88" height="74" rx="26" fill="#159A8C"/><ellipse cx="96" cy="164" rx="18" ry="7" fill="#FFFFFF" opacity="0.22"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="92" y="168" width="56" height="44" rx="14" fill="#063E37"/><rect x="92" y="166" width="56" height="44" rx="14" fill="#0B6F62"/><g><path d="M106 194 V174 L120 188 L134 174 V194" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 203 H127" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/></g><rect x="108" y="146" width="24" height="9" fill="#085A50"/><line x1="120" y1="56" x2="120" y2="38" stroke="#0B6F62" stroke-width="5" stroke-linecap="round"/><g><circle cx="120" cy="28" r="9" fill="#9FF0DF" stroke="#0B6F62" stroke-width="2"/><circle cx="117" cy="25" r="3" fill="#FFFFFF"/></g><rect x="50" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="52" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="174" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="176" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="62" y="56" width="116" height="92" rx="30" fill="#1B8F82"/><g clip-path="url(#cHead5)"><rect x="56" y="50" width="116" height="92" rx="30" fill="#2BB3A5"/><ellipse cx="92" cy="66" rx="26" ry="8" fill="#FFFFFF" opacity="0.3"/></g><rect x="62" y="56" width="116" height="92" rx="30" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="74" y="70" width="92" height="66" rx="22" fill="#03201C"/><rect x="74" y="68" width="92" height="66" rx="22" fill="#06302B"/><path d="M84 80 Q90 74 104 74" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.18"/><g class="eyes"><g class="lids"><ellipse cx="100" cy="98" rx="9" ry="11" fill="#CFF5EC"/><ellipse cx="140" cy="98" rx="9" ry="11" fill="#CFF5EC"/><circle cx="103" cy="93" r="3" fill="#FFFFFF"/><circle cx="143" cy="93" r="3" fill="#FFFFFF"/></g><g class="happy" fill="none" stroke="#CFF5EC" stroke-width="5" stroke-linecap="round"><path d="M90 101Q100 88 110 101"/><path d="M130 101Q140 88 150 101"/></g><g class="wink"><ellipse cx="100" cy="98" rx="9" ry="11" fill="#CFF5EC"/><circle cx="103" cy="93" r="3" fill="#FFFFFF"/><path d="M130 100Q140 92 150 100" fill="none" stroke="#CFF5EC" stroke-width="5" stroke-linecap="round"/></g></g><ellipse class="oh" cx="120" cy="121" rx="7" ry="8" fill="#CFF5EC"/><path class="smile" d="M109 119 Q120 128 131 119" fill="none" stroke="#CFF5EC" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/><ellipse cx="154" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/></g></svg></div></div>
+  </div></div>
+  <p data-en="Questions or feedback? Email us at:">Ada pertanyaan atau masukan? Kirim email ke:</p>
+  <a class="mail" href="mailto:razenlabs@gmail.com">razenlabs@gmail.com</a>
+  <div class="foot">
+    <span>© 2026 Razen Labs</span>
+    <a href="../#aplikasi" data-en="All apps">Semua aplikasi</a>
+    <a href="https://rjrifzend.github.io/monthly-privacy/" data-en="Monthly privacy policy">Kebijakan privasi Monthly</a>
+  </div>
+</footer>
+<!-- Transisi saat produk diklik: Mobi muncul dan melambai -->
+<div class="hello" aria-hidden="true" hidden>
+  <div class="sheet rim"></div>
+  <div class="sheet main"></div>
+  <div class="guide"><span class="mobi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" aria-hidden="true"><defs><clipPath id="cHead4"><rect x="62" y="56" width="116" height="92" rx="30"/></clipPath><clipPath id="cBody4"><rect x="76" y="152" width="88" height="74" rx="26"/></clipPath></defs><ellipse class="shadow" cx="120" cy="258" rx="50" ry="7" fill="#000000" opacity="0.16"/><g class="body"><ellipse cx="120" cy="236" rx="16" ry="6" fill="#7FE0CF" opacity="0.85"/><g><path d="M72 176 Q52 184 48 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="48" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="45" cy="205" r="3.5" fill="#FFFFFF"/></g><g class="arm"><path d="M168 176 Q188 184 192 206" fill="none" stroke="#0B6F62" stroke-width="13" stroke-linecap="round"/><circle cx="192" cy="208" r="10" fill="#C9F2E8" stroke="#0B6F62" stroke-width="4"/><circle cx="189" cy="205" r="3.5" fill="#FFFFFF"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="#0E7A6E"/><g clip-path="url(#cBody4)"><rect x="70" y="146" width="88" height="74" rx="26" fill="#159A8C"/><ellipse cx="96" cy="164" rx="18" ry="7" fill="#FFFFFF" opacity="0.22"/></g><rect x="76" y="152" width="88" height="74" rx="26" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="92" y="168" width="56" height="44" rx="14" fill="#063E37"/><rect x="92" y="166" width="56" height="44" rx="14" fill="#0B6F62"/><g><path d="M106 194 V174 L120 188 L134 174 V194" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 203 H127" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/></g><rect x="108" y="146" width="24" height="9" fill="#085A50"/><line x1="120" y1="56" x2="120" y2="38" stroke="#0B6F62" stroke-width="5" stroke-linecap="round"/><g><circle cx="120" cy="28" r="9" fill="#9FF0DF" stroke="#0B6F62" stroke-width="2"/><circle cx="117" cy="25" r="3" fill="#FFFFFF"/></g><rect x="50" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="52" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="174" y="84" width="16" height="36" rx="8" fill="#085A50"/><rect x="176" y="86" width="7" height="28" rx="3.5" fill="#0B6F62"/><rect x="62" y="56" width="116" height="92" rx="30" fill="#1B8F82"/><g clip-path="url(#cHead4)"><rect x="56" y="50" width="116" height="92" rx="30" fill="#2BB3A5"/><ellipse cx="92" cy="66" rx="26" ry="8" fill="#FFFFFF" opacity="0.3"/></g><rect x="62" y="56" width="116" height="92" rx="30" fill="none" stroke="#0B6F62" stroke-width="4"/><rect x="74" y="70" width="92" height="66" rx="22" fill="#03201C"/><rect x="74" y="68" width="92" height="66" rx="22" fill="#06302B"/><path d="M84 80 Q90 74 104 74" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.18"/><g class="eyes"><g class="lids"><ellipse cx="100" cy="98" rx="9" ry="11" fill="#CFF5EC"/><ellipse cx="140" cy="98" rx="9" ry="11" fill="#CFF5EC"/><circle cx="103" cy="93" r="3" fill="#FFFFFF"/><circle cx="143" cy="93" r="3" fill="#FFFFFF"/></g><g class="happy" fill="none" stroke="#CFF5EC" stroke-width="5" stroke-linecap="round"><path d="M90 101Q100 88 110 101"/><path d="M130 101Q140 88 150 101"/></g></g><path d="M109 119 Q120 128 131 119" fill="none" stroke="#CFF5EC" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/><ellipse cx="154" cy="112" rx="5" ry="3" fill="#E24B4A" opacity="0.35"/></g></svg></span></div>
+  <div class="halo" data-en="Hi!">Halo!</div>
+</div>
+<script src="../script.js?v=7"></script>
+</body>
 </html>
