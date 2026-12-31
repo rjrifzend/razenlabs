@@ -26,7 +26,7 @@ function setLang(next) {
 }
 
 /* ---------- 2. Pindah halaman (klik produk) ---------- */
-const parts = ['fitur', 'privasi', 'tanya'];          // bagian di dalam halaman Monthly
+const parts = ['langkah', 'video', 'fitur', 'privasi', 'tanya'];          // bagian di dalam halaman Monthly
 const pageOf = (hash) => (hash === 'monthly' || parts.includes(hash) ? 'monthly' : 'home');
 let homeScroll = null;                                // posisi gulir beranda sebelum produk dibuka
 
@@ -71,7 +71,7 @@ let clicked = null;                                   // titik klik terakhir
 let stopHello = null;                                 // ada isinya selama transisi berjalan
 
 function hexagon(x, y, r) {
-  const points = [0, 60, 120, 180, 240, 300].map((d) => {
+  const points = [30, 90, 150, 210, 270, 330].map((d) => {
     const t = d * Math.PI / 180;
     return `${(x + r * Math.cos(t)).toFixed(1)}px ${(y + r * Math.sin(t)).toFixed(1)}px`;
   });
@@ -132,7 +132,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------- 3. Animasi saat digulir ---------- */
 const movers = $$('[data-scroll]');
-const steps = $$('.steps li');
+const steps = $$('.steps > li');
 const shots = $$('.shots img');
 const words = $('.words');
 const clamp = (n) => Math.min(1, Math.max(0, n));
@@ -154,7 +154,7 @@ function measure() {
   if (root.dataset.view !== 'monthly') return;
 
   // langkah fitur yang sedang dibaca. Di HP, layar menutupi bagian atas, jadi garis bacanya lebih rendah
-  const line = vh * (innerWidth < 820 ? 0.78 : 0.55);
+  const line = vh * (innerWidth < 820 ? 0.8 : 0.55);
   let on = 0;
   steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) on = i; });
   steps.forEach((s, i) => s.classList.toggle('on', i === on));
@@ -280,6 +280,105 @@ if (!calm.matches && root.dataset.view === 'home') {  // sekali saat dibuka: nai
   requestAnimationFrame(() => field.classList.remove('rise'));
   setTimeout(() => tiles.forEach((t) => { t.el.style.transitionDelay = ''; }), 1600);
 }
+
+// memutar satu video menghentikan yang lain
+const films = $$('video');
+films.forEach((v) => v.addEventListener('play', () => films.forEach((o) => { if (o !== v) o.pause(); })));
+
+/* ---------- 7. Nama besar di kaki halaman (berulang) ----------
+   Mobi melompat di huruf yang redup. Saat ia menginjak logo Z, heksagon cahaya
+   membesar dan menyalakan nama. Setelah Mobi lewat, cahayanya kembali ke logo. */
+const sign = $('.sign');
+// Pose Mobi, satu untuk tiap lompatan. right/left = putaran tangan, body = kemiringan badan (derajat)
+const poses = [
+  { right: -115, left: 115, eyes: 'happy' },                       // masuk: dua tangan ke atas
+  { right: -70, left: 70, body: -10, eyes: 'happy' },              // tangan terbentang
+  { right: -120, left: 120, body: 8, eyes: 'open', oh: true },     // kaget, siap mendarat di logo
+  { right: -80, left: 80, body: 360, eyes: 'happy' },              // salto
+  { right: -110, left: 0, body: -14, eyes: 'wink' },               // kedip sambil melambai
+  { right: -95, left: -35, body: 32, eyes: 'open' },               // terbang seperti pahlawan
+  { right: -120, left: -25, body: 14, eyes: 'happy' },             // menari ke kanan
+  { right: 25, left: 120, body: -14, eyes: 'happy' },              // menari ke kiri
+  { right: -90, left: 90, body: -360, eyes: 'open', oh: true },    // salto ke belakang
+  { right: -110, left: 60, body: -12, eyes: 'wink' },              // pamit
+];
+let show = [];                                        // semua animasi nama
+let signSeen = false;
+
+function buildSign() {
+  show.forEach((a) => a.cancel());
+  show = [];
+  sign.classList.toggle('live', !calm.matches);
+  if (calm.matches) return;
+
+  const run = $('.run', sign), jump = $('.jump', sign), lit = $('.lit', sign), stage = $('.stage', sign);
+  const layers = [$$('.dim b, .dim .mark', sign), $$('.lit b, .lit .mark', sign)];
+  const box = stage.getBoundingClientRect(), area = lit.getBoundingClientRect();
+  const w = run.offsetWidth, step = 560, total = 11800;                  // milidetik
+  const middle = layers[0].map((el) => { const r = el.getBoundingClientRect(); return r.x + r.width / 2 - box.x; });
+  const stops = [-w * 1.8, ...middle.map((x) => x - w / 2), box.width + w];
+  const at = (i) => i * step / total;                                    // langkah ke-i, 0 sampai 1
+  const add = (el, frames) => show.push(el.animate(frames, { duration: total, iterations: Infinity }));
+
+  // jalan ke samping, dan lompatan naik turun
+  add(run, [...stops.map((x, i) => ({ transform: `translateX(${x}px)`, offset: at(i) })), { transform: `translateX(${stops.at(-1)}px)`, offset: 1 }]);
+  const hops = [];
+  stops.forEach((x, i) => {
+    hops.push({ transform: 'scale(1.08, .9)', offset: at(i), easing: 'cubic-bezier(.2, .7, .5, 1)' });
+    if (i < stops.length - 1) hops.push({ transform: `translateY(${-w * 0.5}px) scale(.96, 1.05)`, offset: at(i + 0.5), easing: 'cubic-bezier(.5, 0, .8, .3)' });
+  });
+  jump.style.transformOrigin = '50% 90%';
+  add(jump, [...hops, { transform: 'none', offset: 1 }]);
+
+  // satu pose untuk tiap lompatan
+  const parts = { right: $('.arm', run), left: $('.arm2', run), body: $('.body', run) };
+  const turn = (el, key) => {
+    const f = [{ transform: 'none', offset: 0 }];
+    poses.forEach((p, i) => {
+      const deg = p[key] || 0, full = Math.abs(deg) >= 360;
+      f.push({ transform: 'rotate(0deg)', offset: at(i + 0.06), easing: full ? 'ease-in-out' : 'cubic-bezier(.2, .9, .3, 1)' });
+      if (full) f.push({ transform: `rotate(${deg}deg)`, offset: at(i + 0.92) }, { transform: 'rotate(0deg)', offset: at(i + 0.92) });
+      else f.push({ transform: `rotate(${deg}deg)`, offset: at(i + 0.36) }, { transform: `rotate(${deg * 0.85}deg)`, offset: at(i + 0.68), easing: 'ease-in' }, { transform: 'rotate(0deg)', offset: at(i + 0.98) });
+    });
+    add(el, [...f, { transform: 'rotate(0deg)', offset: 1 }]);
+  };
+  turn(parts.right, 'right');
+  turn(parts.left, 'left');
+  turn(parts.body, 'body');
+  // raut wajah berganti seketika
+  const face = (cls, on) => {
+    const f = [];
+    poses.forEach((p, i) => { const v = on(p) ? 1 : 0; f.push({ opacity: v, offset: at(i) }, { opacity: v, offset: at(i + 0.999) }); });
+    add($(cls, run), [...f, { opacity: f.at(-1).opacity, offset: 1 }]);
+  };
+  face('.lids', (p) => p.eyes === 'open');
+  face('.happy', (p) => p.eyes === 'happy');
+  face('.wink', (p) => p.eyes === 'wink');
+  face('.oh', (p) => p.oh);
+  face('.smile', (p) => !p.oh);
+
+  // huruf turun saat diinjak; logo Z ikut berputar
+  layers.forEach((row) => row.forEach((el, i) => {
+    const t = at(i + 1), end = el.matches('.mark') ? 'rotate(180deg)' : 'none';
+    add(el, [{ transform: 'none', offset: 0 }, { transform: 'none', offset: t }, { transform: 'translateY(.12em)', offset: t + 0.012, easing: 'cubic-bezier(.3, 1.8, .5, 1)' }, { transform: end, offset: t + 0.06 }, { transform: end, offset: 1 }]);
+  }));
+
+  // cahaya dari logo Z
+  const z = $('.lit .mark', sign).getBoundingClientRect();
+  const x = z.x + z.width / 2 - area.x, y = z.y + z.height / 2 - area.y;
+  const small = hexagon(x, y, z.height * 0.53), big = hexagon(x, y, area.width * 0.95), ease = 'cubic-bezier(.5, 0, .2, 1)';
+  add(lit, [{ clipPath: small, offset: 0 }, { clipPath: small, offset: at(3), easing: ease }, { clipPath: big, offset: at(3) + 0.13 }, { clipPath: big, offset: 0.84, easing: ease }, { clipPath: small, offset: 0.94 }, { clipPath: small, offset: 1 }]);
+  if (!signSeen) show.forEach((a) => a.pause());
+}
+// hanya berjalan saat terlihat, supaya HP tidak bekerja sia-sia
+new IntersectionObserver((seen) => {
+  signSeen = seen[0].isIntersecting;
+  show.forEach((a) => (signSeen ? a.play() : a.pause()));
+}, { threshold: 0.2 }).observe(sign);
+let signWidth = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== signWidth) { signWidth = innerWidth; buildSign(); } });
+calm.addEventListener('change', buildSign);
+document.fonts.ready.then(buildSign);
 
 /* ---------- Mulai ---------- */
 $$('.lang').forEach((b) => b.addEventListener('click', () => setLang(lang === 'id' ? 'en' : 'id')));
