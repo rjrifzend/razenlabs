@@ -61,6 +61,7 @@ function showPage(view, hash) {
   if (view === 'home' && homeScroll !== null) top = homeScroll;
   scrollTo({ top, behavior: 'instant' });
   setTitle();
+  sizePanel();
   measure();
   $(`#page-${view} h1`).focus({ preventScroll: true });
 }
@@ -85,19 +86,26 @@ async function greetIn({ x, y }, hash) {
   const play = (el, frames, opt) => { const m = el.animate(frames, { fill: 'both', ...opt }); moves.push(m); return m.finished; };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   let live = true;
-  stopHello = () => { live = false; stopHello = null; moves.forEach((m) => m.cancel()); hello.hidden = true; place.style.visibility = ''; rim.style.opacity = ''; };
+  stopHello = () => { live = false; stopHello = null; root.classList.remove('covered'); moves.forEach((m) => m.cancel()); hello.hidden = true; place.style.visibility = ''; rim.style.opacity = ''; };
 
   hello.hidden = false;
   try {
-    const grow = [{ clipPath: hexagon(x, y, 0) }, { clipPath: hexagon(x, y, Math.hypot(innerWidth, innerHeight) * 1.2) }];
+    const r = Math.hypot(innerWidth, innerHeight) * 0.6;   // setengah ukuran akhir, lalu dibesarkan 2 kali
+    for (const el of [rim, sheet]) Object.assign(el.style, { left: `${x}px`, top: `${y}px`, width: `${r * Math.sqrt(3)}px`, height: `${r * 2}px` });
+    const grow = [{ transform: 'scale(0)' }, { transform: 'scale(2)' }];
+    $$('#page-monthly .m-hero img, .m-shot img').forEach((im) => im.decode().catch(() => {}));   // gambar disiapkan selagi Mobi melambai
     const pace = { duration: 560, easing: 'cubic-bezier(.5, 0, .3, 1)' };
     play(rim, grow, pace);                            // tepi mint berjalan sedikit lebih dulu
     play(sheet, grow, { ...pace, delay: 80 });
     play(guide, [{ transform: `translateY(${innerHeight}px)` }, { transform: 'translateY(0)' }], { duration: 560, delay: 160, easing: 'cubic-bezier(.2, 1.25, .4, 1)' });
     play(halo, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 560, easing: 'cubic-bezier(.2, 1.5, .4, 1)' });
-    await wait(1450);
+    await wait(660);
+    if (!live) return;
+    root.classList.add('covered');
+    await wait(790);
     if (!live) return;
 
+    root.classList.remove('covered');
     showPage('monthly', hash);
     const a = guide.getBoundingClientRect(), b = place.getBoundingClientRect();
     place.style.visibility = 'hidden';
@@ -143,9 +151,11 @@ function splitWords() {   // tiap kata menyala bergantian
   words.replaceChildren(...list.flatMap((w, i) => { const s = document.createElement('span'); s.textContent = w; return i ? [' ', s] : [s]; }));
 }
 
+const smooth = CSS.supports('animation-timeline: view()');   // gerakan gulir dijalankan CSS (lihat akhir style.css)
+
 function measure() {
   const vh = innerHeight;
-  for (const m of movers) {
+  for (const m of smooth && !calm.matches ? [] : movers) {
     const el = m.el, r = el.getBoundingClientRect();
     if (!r.height) continue;                          // sedang disembunyikan
     // enter: 0 saat muncul dari bawah, 1 saat hampir di atas. leave: 0 di awal, 1 saat hilang ke atas
@@ -162,7 +172,7 @@ function measure() {
   let on = 0;
   steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) on = i; });
   steps.forEach((s, i) => s.classList.toggle('on', i === on));
-  $('.shots .dev').style.setProperty('--turn', on % 2 ? -1 : 1);   // HP berputar tiap ganti fitur
+  if (on !== shown) { shown = on; $('.shots .dev').style.setProperty('--turn', on % 2 ? -1 : 1); }   // HP berputar tiap ganti fitur
   shots.forEach((s, i) => s.classList.toggle('next', i > on));
 
   const w = words.getBoundingClientRect();
@@ -170,9 +180,9 @@ function measure() {
   lit = calm.matches ? 1 : Math.max(lit, clamp((vh * 0.92 - w.top) / (vh * 0.3)));
   [...words.children].forEach((s, i, all) => s.classList.toggle('lit', i < Math.ceil(lit * all.length)));
 }
+let shown = 0;
 let waiting = false;
 function onScroll() {
-  root.classList.remove('looking');
   if (waiting) return;
   waiting = true;
   requestAnimationFrame(() => { waiting = false; measure(); });
@@ -180,6 +190,10 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 calm.addEventListener('change', onScroll);
+
+// lebar awal panel dibanding lebar layar
+function sizePanel() { $$('.panel').forEach((el) => { const w = el.clientWidth; if (w) el.style.setProperty('--s', (1 - 2 * Math.max(20, (w - 1200) / 2) / w).toFixed(4)); }); }
+addEventListener('resize', sizePanel);
 
 /* ---------- 4. Mobi ---------- */
 const mobis = $$('.mobi');
@@ -223,33 +237,75 @@ $$('.buddy').forEach((m) => greet.observe(m));
 // lapisan di belakang layar = ketebalan HP
 const devs = $$('.dev');
 devs.forEach((d) => {
-  const thick = matchMedia('(hover: none)').matches ? 4 : 7;   // di HP lapisannya lebih sedikit supaya ringan
-  for (let n = 1; n <= thick; n++) { const i = document.createElement('i'); i.style.setProperty('--n', n * 7 / thick); d.insertBefore(i, d.lastElementChild); }
+  // dua lapis cukup: tepi depan yang terang dan sisi belakang. Sudutnya bulat, jadi celahnya tidak terlihat
+  for (const n of [1, 7]) { const i = document.createElement('i'); i.style.setProperty('--n', n); d.insertBefore(i, d.lastElementChild); }
 });
-// HP dan Mobi menoleh ke arah kursor (hanya mouse: di layar sentuh gerakannya dari gulir)
-let aim = null;
+// garis putih stiker Mobi: salinan bentuknya yang lebih tebal di belakang (jauh lebih ringan daripada filter)
+function sticker(svg) {
+  const body = $('.body', svg), rims = new Map();
+  for (const el of $$('path, circle, rect, line, ellipse', body)) {
+    if (el.closest('[clip-path], .eyes, .lids, .happy, .wink, .oh, .smile')) continue;
+    const owner = el.closest('.arm, .arm2') || body;
+    if (!rims.has(owner)) rims.set(owner, document.createElementNS(svg.namespaceURI, 'g'));
+    const copy = el.cloneNode();
+    if (el.getAttribute('fill') !== 'none') copy.setAttribute('fill', '#fff');
+    copy.setAttribute('stroke', '#fff');
+    copy.setAttribute('stroke-width', 6 + (el.hasAttribute('stroke') ? +(el.getAttribute('stroke-width') || 1) : 0));
+    copy.setAttribute('stroke-linejoin', 'round');
+    copy.removeAttribute('opacity');
+    rims.get(owner).append(copy);
+  }
+  rims.forEach((g, owner) => owner.prepend(g));
+}
+$$('.buddy svg, .run svg, .hello .mobi svg').forEach(sticker);
+
+// HP, Mobi, dan heksagon mengikuti kursor (hanya mouse: di layar sentuh gerakannya dari gulir).
+// Nilainya mendekati tujuan sedikit demi sedikit di tiap gambar, jadi halus walau kursor bergerak cepat
+const turnBy = (el) => (el.closest('.m-shot') ? [12, 7] : el.closest('.shots') ? [10, 6] : el.matches('.c') ? [13, 7] : [9, 5]);
+const lookers = [
+  ...devs.map((el) => ({ el, box: el.parentElement, by: turnBy(el) })),
+  ...mobis.map((el) => ({ el, box: el, eyes: $('.eyes', el) })),
+].map((o) => ({ ...o, x: 0, y: 0, ex: 0, ey: 0, seen: false }));
+const near = new IntersectionObserver((list) => list.forEach((s) => lookers.forEach((o) => { if (o.box === s.target) o.seen = s.isIntersecting; })));
+new Set(lookers.map((o) => o.box)).forEach((box) => near.observe(box));
+const unit = (n) => Math.min(1, Math.max(-1, n));
+let mouse = null, last = 0, ticking = false;
+
+function follow(now) {
+  const k = 1 - Math.exp(-Math.min(50, now - last) / 90);   // seberapa jauh mendekat, sama di layar 60 maupun 120 Hz
+  last = now;
+  let busy = false;
+  const active = lookers.filter((o) => o.seen);
+  const rects = active.map((o) => o.box.getBoundingClientRect());   // baca semua dulu, baru mengubah
+  busy = liftTiles(k);
+  active.forEach((o, i) => {
+    const r = rects[i];
+    const x = unit((mouse.x - r.left - r.width / 2) / (innerWidth / 2)) - o.x, y = unit((mouse.y - r.top - r.height / 2) / (innerHeight / 2)) - o.y;
+    let ex = 0, ey = 0;
+    if (o.eyes) {                                             // mata melirik kursor
+      const dx = mouse.x - (r.left + r.width / 2), dy = mouse.y - (r.top + r.height * 0.37), far = Math.max(1, Math.hypot(dx, dy));
+      ex = (dx / far) * 6 - o.ex; ey = (dy / far) * 5 - o.ey;
+    }
+    if (Math.abs(x) + Math.abs(y) < 0.004 && Math.abs(ex) + Math.abs(ey) < 0.1) return;
+    busy = true;
+    o.x += x * k; o.y += y * k; o.ex += ex * k; o.ey += ey * k;
+    if (o.eyes) {
+      o.el.style.transform = `perspective(700px) rotateY(${(o.x * 20).toFixed(2)}deg) rotateX(${(o.y * -10).toFixed(2)}deg)`;
+      o.eyes.style.transform = `translate(${o.ex.toFixed(2)}px, ${o.ey.toFixed(2)}px)`;
+    } else {
+      const ax = -o.y * o.by[1], ay = o.x * o.by[0], deg = Math.hypot(ax, ay);
+      o.el.style.rotate = deg > 0.01 ? `${ax.toFixed(3)} ${ay.toFixed(3)} 0 ${deg.toFixed(2)}deg` : 'none';
+    }
+  });
+  if (busy) requestAnimationFrame(follow); else ticking = false;
+}
+function wake() { if (!ticking && mouse) { ticking = true; last = performance.now(); requestAnimationFrame(follow); } }
 addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || calm.matches) return;
-  if (!aim) requestAnimationFrame(() => { look(aim.x, aim.y); aim = null; });
-  aim = { x: e.clientX, y: e.clientY };
+  mouse = { x: e.clientX, y: e.clientY, on: hero.contains(e.target) };
+  wake();
 }, { passive: true });
-function look(x, y) {
-  root.classList.add('looking');
-  for (const el of [...devs, ...mobis]) {
-    const r = (mobis.includes(el) ? el : el.parentElement).getBoundingClientRect();
-    if (!r.height || r.bottom < 0 || r.top > innerHeight) continue;   // tidak terlihat
-    const near = (n) => Math.min(1, Math.max(-1, n)).toFixed(3);
-    el.style.setProperty('--mx', near((x - r.left - r.width / 2) / (innerWidth / 2)));
-    el.style.setProperty('--my', near((y - r.top - r.height / 2) / (innerHeight / 2)));
-  }
-  for (const m of mobis) {                                             // mata melirik kursor
-    const r = m.getBoundingClientRect();
-    if (!r.height) continue;
-    const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.37), far = Math.max(1, Math.hypot(dx, dy));
-    m.style.setProperty('--ex', `${(dx / far) * 6}px`);
-    m.style.setProperty('--ey', `${(dy / far) * 5}px`);
-  }
-}
+document.addEventListener('pointerleave', () => { if (mouse) { mouse.on = false; wake(); } });
 
 // contoh pertama diketik sendiri saat Mobi pertama kali terlihat
 new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.disconnect(); say(0); } }, { threshold: 0.6 }).observe(answer);
@@ -257,46 +313,43 @@ new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.discon
 /* ---------- 6. Ladang heksagon di pembuka ---------- */
 const field = $('.field');
 const hero = $('.hero');
-const tiles = $$('.tile', field).map((el) => ({ el, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z, own: el.matches('.m, [data-own]') }));
+const tiles = $$('.tile', field).map((el) => ({ el, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z, own: el.matches('.m, [data-own]'), now: +el.dataset.z }));
 const home = tiles.find((t) => t.own);               // heksagon Monthly
-let point = null;                                     // posisi kursor di atas ladang
 
 // digulir: Monthly naik, yang lain turun. Hanya menggeser lapisan
 const layers = [['.back', 13], ['.own', -16], ['.front', 17], ['.ico', -16]].map(([c, far]) => [$(c, field), far]);
 let sunk = '';
 function sinkField() {
   const p = calm.matches ? 0 : clamp(-hero.getBoundingClientRect().top / hero.offsetHeight);
+  if (smooth && !calm.matches) return;
   if (p.toFixed(3) === sunk) return;
   sunk = p.toFixed(3);
   layers.forEach(([el, far]) => { el.style.translate = `0 ${(p * far).toFixed(2)}%`; });
 }
 
-function drawField() {   // heksagon naik di sekitar kursor
-  for (const t of tiles) {
-    let z = t.z;
-    if (point) z += (t.own ? 26 : 54) * Math.max(0, 1 - Math.hypot(t.x - point.x, (t.y - point.y) / 0.6) / 300);
-    t.el.style.setProperty('--z', z.toFixed(1));
+function liftTiles(k) {   // heksagon di sekitar kursor naik; hanya yang berubah yang digambar ulang
+  let point = null, busy = false;
+  if (mouse.on) {
+    const r = layers[0][0].getBoundingClientRect(), f = 1240 / r.width;
+    point = { x: (mouse.x - r.left) * f, y: (mouse.y - r.top) * f };
   }
+  for (const t of tiles) {
+    const goal = t.z + (point ? (t.own ? 26 : 54) * Math.max(0, 1 - Math.hypot(t.x - point.x, (t.y - point.y) / 0.6) / 300) : 0);
+    if (Math.abs(goal - t.now) < 0.2) continue;
+    busy = true;
+    t.now += (goal - t.now) * k * 0.7;
+    t.el.style.transform = `translateY(${-t.now.toFixed(1)}px)`;
+  }
+  return busy;
 }
-hero.addEventListener('pointermove', (e) => {
-  if (e.pointerType !== 'mouse' || calm.matches) return;
-  const m = layers[0][0].getScreenCTM().inverse();
-  const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
-  point = q;
-  requestAnimationFrame(drawField);
-});
-hero.addEventListener('pointerleave', () => { point = null; drawField(); });
 
 // Mobi dan ikon yang mengambang hanya bergerak saat terlihat
 const awake = new IntersectionObserver((seen) => seen.forEach((s) => s.target.classList.toggle('rest', !s.isIntersecting)), { rootMargin: '80px' });
 [field, ...mobis].forEach((el) => awake.observe(el));
 
-if (!calm.matches && root.dataset.view === 'home') {  // sekali saat dibuka: naik bergantian dari Monthly ke tepi
-  field.classList.add('rise');
-  field.getBoundingClientRect();
-  tiles.forEach((t) => { t.el.style.transitionDelay = `${Math.hypot(t.x - home.x, t.y - home.y) * 0.9}ms`; });
-  requestAnimationFrame(() => field.classList.remove('rise'));
-  setTimeout(() => tiles.forEach((t) => { t.el.style.transitionDelay = ''; }), 1600);
+if (!calm.matches && root.dataset.view === 'home') {  // sekali saat dibuka: Monthly naik dulu, disusul ladang di sekitarnya
+  const wait = { '.own': 0, '.ico': 0, '.back': 90, '.front': 180 };
+  for (const [cls, delay] of Object.entries(wait)) $(cls, field).animate([{ transform: 'translateY(70%)' }, { transform: 'none' }], { duration: 950, delay, easing: 'cubic-bezier(.2, .9, .3, 1)', fill: 'backwards' });
 }
 
 // memutar satu video menghentikan yang lain
@@ -403,5 +456,6 @@ $$('.lang').forEach((b) => b.addEventListener('click', () => setLang(lang === 'i
 let saved = 'id';
 try { saved = localStorage.getItem('bahasa') === 'en' ? 'en' : 'id'; } catch (e) { /* abaikan */ }
 setLang(saved);
+sizePanel();
 measure();
 }
