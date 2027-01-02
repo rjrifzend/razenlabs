@@ -226,8 +226,11 @@ const answers = [   // mengikuti cara Mobi menjawab di aplikasi
   { id: ['Tercatat! Rp 25.000', 'Masuk ke pengeluaran, kategori Makan.'], en: ['Recorded! Rp 25,000', 'Saved as spending, in the Food category.'] },
   { id: ['Tercatat! Rp 5.000.000', 'Masuk ke pemasukan, kategori Gaji.'], en: ['Recorded! Rp 5,000,000', 'Saved as income, in the Salary category.'] },
   { id: ['Rp 25 atau Rp 25.000?', 'Kalau kurang jelas, Mobi bertanya dulu.'], en: ['Rp 25 or Rp 25,000?', 'When something is unclear, Mobi asks first.'] },
+  { id: ['Tercatat! Rp 25.000', 'Masuk ke pengeluaran, kategori Makan, dari dompet BCA.'], en: ['Recorded! Rp 25,000', 'Saved as spending, in the Food category, from the BCA wallet.'] },
 ];
 let current = 0, typing = 0;
+let picked = false;                                   // pengunjung sudah memilih contoh sendiri
+chips.forEach((c) => c.addEventListener('click', () => { picked = true; }));
 
 function showAnswer(i) {
   $('strong', answer).textContent = answers[i][lang][0];
@@ -329,7 +332,7 @@ addEventListener('pointermove', (e) => {
 document.addEventListener('pointerleave', () => { if (mouse) { mouse.on = false; wake(); } });
 
 // contoh pertama diketik sendiri saat Mobi pertama kali terlihat
-new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.disconnect(); say(0); } }, { threshold: 0.6 }).observe(answer);
+new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.disconnect(); if (!picked) say(0); } }, { threshold: 0.6 }).observe(answer);
 
 /* ---------- 6. Ladang heksagon di pembuka ---------- */
 const field = $('.field');
